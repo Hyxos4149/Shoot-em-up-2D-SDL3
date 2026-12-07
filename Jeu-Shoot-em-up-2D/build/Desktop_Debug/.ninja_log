@@ -1,0 +1,10 @@
+# ninja log v7
+1	17	1796671031272874335	/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/cmake.verify_globs	2e3194ea8c5fd40f
+16	131	1796670859060500018	CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o	55ce15eb1f8c2d7a
+16	132	1796670859061592491	CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o	6f4f6aa2b2e160fc
+17	135	1796670859061987505	CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o	669c269b8178ee91
+17	147	1796670859062696815	CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o	4ccfce53433f0e40
+17	171	1796670859062886055	CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o	323f2d7d7196cd3f
+18	762	1796670859063665661	CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o	c4fac013ef8ccabc
+1	19	1796671111852509978	/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/cmake.verify_globs	2e3194ea8c5fd40f
+20	152	1796671111871509698	Shoot_em_up_2D_SDL3	bbeaa2cd3109a2b9
