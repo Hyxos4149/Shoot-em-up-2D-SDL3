@@ -22,3 +22,10 @@ find_package(SDL3 REQUIRED)
 find_package(SDL3_image REQUIRED)
 
 target_link_libraries(Shoot_em_up_2D_SDL3 PRIVATE SDL3::SDL3 SDL3_image::SDL3_image)
+
+add_custom_target(copie_assets ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+    "${CMAKE_CURRENT_BINARY_DIR}/assets"
+)
+add_dependencies(${PROJECT_NAME} copie_assets)

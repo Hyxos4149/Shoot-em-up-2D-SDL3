@@ -47,7 +47,7 @@ cmake_ninja_workdir = /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-S
 #############################################
 # Order-only phony target for Shoot_em_up_2D_SDL3
 
-build cmake_object_order_depends_target_Shoot_em_up_2D_SDL3: phony || .
+build cmake_object_order_depends_target_Shoot_em_up_2D_SDL3: phony || copie_assets
 
 build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Affichage.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
   CONFIG = Debug
@@ -103,6 +103,15 @@ build CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o: CXX_COMPILER__Shoot_em_up_2
   OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
   TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
 
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/piste.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target Shoot_em_up_2D_SDL3
@@ -111,7 +120,7 @@ build CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o: CXX_COMPILER__Shoot_em_up_2
 #############################################
 # Link the executable Shoot_em_up_2D_SDL3
 
-build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22
+build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22 || copie_assets
   CONFIG = Debug
   DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/link.d
   FLAGS = -g
@@ -123,6 +132,12 @@ build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMak
   TARGET_FILE = Shoot_em_up_2D_SDL3
   TARGET_PDB = Shoot_em_up_2D_SDL3.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+
+#############################################
+# Utility command for copie_assets
+
+build copie_assets: phony CMakeFiles/copie_assets
 
 
 #############################################
@@ -150,6 +165,13 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 
 #############################################
+# Custom command for CMakeFiles/copie_assets
+
+build CMakeFiles/copie_assets | ${cmake_ninja_workdir}CMakeFiles/copie_assets: CUSTOM_COMMAND
+  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug && /usr/bin/cmake -E copy_directory /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/assets /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/assets
+
+
+#############################################
 # Build dependencies for all tests
 
 build test_prep/all: phony
@@ -165,7 +187,7 @@ build test_prep/all: phony
 #############################################
 # Folder: /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug
 
-build all: phony Shoot_em_up_2D_SDL3
+build all: phony Shoot_em_up_2D_SDL3 copie_assets
 
 # =============================================================================
 # Built-in targets

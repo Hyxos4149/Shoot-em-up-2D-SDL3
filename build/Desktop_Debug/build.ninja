@@ -11,14 +11,14 @@
 # =============================================================================
 
 # =============================================================================
-# Project: Test_SDL
+# Project: Shoot_em_up_2D_SDL3
 # Configurations: Debug
 # =============================================================================
 
 #############################################
 # Minimal version of Ninja required by this file
 
-ninja_required_version = 1.5
+ninja_required_version = 1.8
 
 
 #############################################
@@ -39,52 +39,106 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug/
+cmake_ninja_workdir = /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/
 # =============================================================================
-# Object build statements for EXECUTABLE target Test_SDL
+# Object build statements for EXECUTABLE target Shoot_em_up_2D_SDL3
 
 
 #############################################
-# Order-only phony target for Test_SDL
+# Order-only phony target for Shoot_em_up_2D_SDL3
 
-build cmake_object_order_depends_target_Test_SDL: phony || .
+build cmake_object_order_depends_target_Shoot_em_up_2D_SDL3: phony || .
 
-build CMakeFiles/Test_SDL.dir/main.cpp.o: CXX_COMPILER__Test_SDL_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/main.cpp || cmake_object_order_depends_target_Test_SDL
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Affichage.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
   CONFIG = Debug
-  DEFINES = -DQT_QML_DEBUG
-  DEP_FILE = CMakeFiles/Test_SDL.dir/main.cpp.o.d
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o.d
   FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
-  OBJECT_DIR = CMakeFiles/Test_SDL.dir
-  OBJECT_FILE_DIR = CMakeFiles/Test_SDL.dir
-  TARGET_SUPPORT_DIR = CMakeFiles/Test_SDL.dir
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Jeu.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/enemy.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/entity.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/hero.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/main.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/piste.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target Test_SDL
+# Link build statements for EXECUTABLE target Shoot_em_up_2D_SDL3
 
 
 #############################################
-# Link the executable Test_SDL
+# Link the executable Shoot_em_up_2D_SDL3
 
-build Test_SDL: CXX_EXECUTABLE_LINKER__Test_SDL_Debug CMakeFiles/Test_SDL.dir/main.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22
+build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/Test_SDL.dir/link.d
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/link.d
   FLAGS = -g
-  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/Test_SDL.dir/link.d
+  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/Shoot_em_up_2D_SDL3.dir/link.d
   LINK_LIBRARIES = /usr/lib/libSDL3_image.so.0.4.8  /usr/lib/libSDL3.so.0.4.22
-  OBJECT_DIR = CMakeFiles/Test_SDL.dir
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = Test_SDL
-  TARGET_PDB = Test_SDL.dbg
-  TARGET_SUPPORT_DIR = CMakeFiles/Test_SDL.dir
+  TARGET_FILE = Shoot_em_up_2D_SDL3
+  TARGET_PDB = Shoot_em_up_2D_SDL3.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
 
 
 #############################################
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug && /usr/bin/ccmake -S/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3 -B/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug
+  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug && /usr/bin/ccmake -S/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D -B/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -96,58 +150,12 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug && /usr/bin/cmake --regenerate-during-build -S/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3 -B/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug
+  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug && /usr/bin/cmake --regenerate-during-build -S/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D -B/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
 
 build rebuild_cache: phony CMakeFiles/rebuild_cache.util
-
-
-#############################################
-# Utility command for list_install_components
-
-build list_install_components: phony
-
-
-#############################################
-# Utility command for install
-
-build CMakeFiles/install.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug && /usr/bin/cmake -P cmake_install.cmake
-  DESC = Install the project...
-  pool = console
-  restat = 1
-
-build install: phony CMakeFiles/install.util
-
-
-#############################################
-# Utility command for install/local
-
-build CMakeFiles/install/local.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-  DESC = Installing only the local directory...
-  pool = console
-  restat = 1
-
-build install/local: phony CMakeFiles/install/local.util
-
-
-#############################################
-# Utility command for install/strip
-
-build CMakeFiles/install/strip.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
-  DESC = Installing the project stripped...
-  pool = console
-  restat = 1
-
-build install/strip: phony CMakeFiles/install/strip.util
-
-build install_prep/Unspecified: phony Test_SDL
-
-build install_prep/all: phony Test_SDL
 
 
 #############################################
@@ -164,25 +172,39 @@ build test_prep/all: phony
 # =============================================================================
 
 #############################################
-# Folder: /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug
+# Folder: /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug
 
-build all: phony Test_SDL
+build all: phony Shoot_em_up_2D_SDL3
 
 # =============================================================================
 # Built-in targets
 
 
 #############################################
+# Phony target to force glob verification run.
+
+build /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/VerifyGlobs.cmake_force: phony
+
+
+#############################################
+# Re-run CMake to check if globbed directories changed.
+
+build /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/cmake.verify_globs: VERIFY_GLOBS | /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/VerifyGlobs.cmake_force
+  pool = console
+  restat = 1
+
+
+#############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/build/Desktop_Debug/cmake_install.cmake: RERUN_CMAKE | .qtcreator/cmake-helper/maintenance_tool_provider.cmake .qtcreator/cmake-helper/package-manager.cmake .qtcreator/cmake-helper/qtcreator-project.cmake /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/CMakeLists.txt /usr/lib/cmake/SDL3/SDL3Config.cmake /usr/lib/cmake/SDL3/SDL3ConfigVersion.cmake /usr/lib/cmake/SDL3/SDL3headersTargets.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets-none.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets.cmake /usr/lib/cmake/SDL3/SDL3testTargets-none.cmake /usr/lib/cmake/SDL3/SDL3testTargets.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets-none.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfig.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FeatureSummary.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/GNUInstallDirs.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake
+build build.ninja /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/cmake_install.cmake: RERUN_CMAKE /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/cmake.verify_globs | .qtcreator/cmake-helper/maintenance_tool_provider.cmake .qtcreator/cmake-helper/package-manager.cmake .qtcreator/cmake-helper/qtcreator-project.cmake /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/CMakeLists.txt /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/VerifyGlobs.cmake /usr/lib/cmake/SDL3/SDL3Config.cmake /usr/lib/cmake/SDL3/SDL3ConfigVersion.cmake /usr/lib/cmake/SDL3/SDL3headersTargets.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets-none.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets.cmake /usr/lib/cmake/SDL3/SDL3testTargets-none.cmake /usr/lib/cmake/SDL3/SDL3testTargets.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets-none.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfig.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FeatureSummary.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build .qtcreator/cmake-helper/maintenance_tool_provider.cmake .qtcreator/cmake-helper/package-manager.cmake .qtcreator/cmake-helper/qtcreator-project.cmake /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/CMakeLists.txt /usr/lib/cmake/SDL3/SDL3Config.cmake /usr/lib/cmake/SDL3/SDL3ConfigVersion.cmake /usr/lib/cmake/SDL3/SDL3headersTargets.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets-none.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets.cmake /usr/lib/cmake/SDL3/SDL3testTargets-none.cmake /usr/lib/cmake/SDL3/SDL3testTargets.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets-none.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfig.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FeatureSummary.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/GNUInstallDirs.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake: phony
+build .qtcreator/cmake-helper/maintenance_tool_provider.cmake .qtcreator/cmake-helper/package-manager.cmake .qtcreator/cmake-helper/qtcreator-project.cmake /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/CMakeLists.txt /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/build/Desktop_Debug/CMakeFiles/VerifyGlobs.cmake /usr/lib/cmake/SDL3/SDL3Config.cmake /usr/lib/cmake/SDL3/SDL3ConfigVersion.cmake /usr/lib/cmake/SDL3/SDL3headersTargets.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets-none.cmake /usr/lib/cmake/SDL3/SDL3sharedTargets.cmake /usr/lib/cmake/SDL3/SDL3testTargets-none.cmake /usr/lib/cmake/SDL3/SDL3testTargets.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets-none.cmake /usr/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfig.cmake /usr/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FeatureSummary.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake: phony
 
 
 #############################################
