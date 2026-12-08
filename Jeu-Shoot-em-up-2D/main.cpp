@@ -16,6 +16,7 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     return image;
 };
 
+int main(int, char**) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("Initialisation : %s", SDL_GetError());
         return 1;
@@ -24,50 +25,86 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     SDL_Renderer* rendu = nullptr;
 
 
-    if (!SDL_CreateWindowAndRenderer("Les quatre balises", 800, 670, 0, &fenetre, &rendu)) {
+    if (!SDL_CreateWindowAndRenderer("La city des Stars", 800, 670, 0, &fenetre, &rendu)) {
         SDL_Log("Creation : %s", SDL_GetError());
         SDL_Quit();
         return 1;
     }
 
-    SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
-    constexpr float vitesse = 240.0f; // pixels par seconde
-    Uint64 precedent = SDL_GetTicksNS();
-
-    bool enCours = true;
-    while (enCours) {
-        SDL_Event evenement;
-        while (SDL_PollEvent(&evenement)) {
-            if (evenement.type == SDL_EVENT_QUIT) {
-                enCours = false;
-            }
-        }
-        if (!enCours) break;
-
-        const Uint64 maintenant = SDL_GetTicksNS();
-        const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
-        precedent = maintenant;
-        const bool* touches = SDL_GetKeyboardState(nullptr);
-        float dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-        float dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-        const float longueur = std::sqrt(dx * dx + dy * dy);
-        if (longueur > 0.0f) {
-            carre.x += dx / longueur * vitesse * dt;
-            carre.y += dy / longueur * vitesse * dt;
-        }
-        carre.x = std::clamp(carre.x, 0.0f, largeur - carre.w);
-        carre.y = std::clamp(carre.y, 0.0f, hauteur - carre.h);
-
-        SDL_SetRenderDrawColor(rendu, 20, 30, 48, 255);
-        SDL_RenderClear(rendu);
-        SDL_SetRenderDrawColor(rendu, 255, 180, 65, 255);
-        SDL_RenderFillRect(rendu, &carre);
-        SDL_RenderPresent(rendu);
-        SDL_Delay(16);
+    SDL_Texture* imagePalet = chargerImage(rendu, "syulen.png");
+    if (!imagePalet) {
+        SDL_DestroyRenderer(rendu);
+        SDL_DestroyWindow(fenetre);
+        SDL_Quit();
+        return 1;
+    }
+    SDL_Texture* imageBalises = chargerImage(rendu, "balises.png");
+    if (!imagePalet) {
+        SDL_DestroyRenderer(rendu);
+        SDL_DestroyWindow(fenetre);
+        SDL_Quit();
+        return 1;
     }
 
+    Jeu jeu;
+    bool clicArme = false;
+    constexpr double pas = 1.0 / 120.0;
+    double reserve = 0;
+    Uint64 precedent = SDL_GetTicksNS();
+    bool actif = true;
+    int sortie = 0;
+    while (actif) {
+        SDL_Event e;
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_EVENT_QUIT) actif = false;
+            if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST) clicArme = false;
+            if ((e.type == SDL_EVENT_MOUSE_BUTTON_DOWN || e.type == SDL_EVENT_MOUSE_BUTTON_UP)
+                && e.button.button == SDL_BUTTON_LEFT) {
+                if (!SDL_ConvertEventToRenderCoordinates(rendu, &e)) {
+                    clicArme = false;
+                    continue;
+                }
+                const SDL_FPoint point{ e.button.x, e.button.y };
+                const bool dedans = SDL_PointInRectFloat(&point, &boutonRappel);
+                if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+                    clicArme = dedans;
+                }
+                else {
+                    if (clicArme && dedans) jeu.rappeler();
+                    clicArme = false;
+                }
+            }
+            if (e.type != SDL_EVENT_KEY_DOWN || e.key.repeat) continue;
+            switch (e.key.scancode) {
+            case SDL_SCANCODE_ESCAPE: actif = false; break;
+            case SDL_SCANCODE_SPACE: jeu.espace(); break;
+            case SDL_SCANCODE_R: jeu.rappeler(); break;
+            case SDL_SCANCODE_SEMICOLON: jeu.piste.changerMateriau(); break;
+            default: break;
+            }
+        }
+        if (!actif) break;
+        const Uint64 maintenant = SDL_GetTicksNS();
+        reserve += std::min((maintenant - precedent) / 1.0e9, 0.1);
+        precedent = maintenant;
+        const bool* touches = SDL_GetKeyboardState(nullptr);
+        const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+        const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+        while (reserve >= pas) {
+            jeu.avancer(pas, dx, dy);
+            reserve -= pas;
+        }
+        if (!dessiner(rendu, jeu, imagePalet, imageBalises)) {
+            SDL_Log("Affichage : %s", SDL_GetError());
+            sortie = 1;
+            break;
+        }
+        SDL_Delay(8);
+    }
+    SDL_DestroyTexture(imagePalet);
+    SDL_DestroyTexture(imageBalises);
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
     SDL_Quit();
-    return 0;
+    return sortie;
 }
