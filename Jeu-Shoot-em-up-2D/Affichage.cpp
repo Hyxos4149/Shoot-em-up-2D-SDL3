@@ -13,7 +13,7 @@ namespace {
     SDL_Texture* obtenirPlanche(SDL_Renderer* rendu) {
         const SDL_PropertiesID proprietes = SDL_GetRendererProperties(rendu);
         if (!proprietes) return nullptr;
-        constexpr const char* cle = "LesQuatreBalises.planche";
+        constexpr const char* cle = "La city des Stars.planche";
         auto* texture = static_cast<SDL_Texture*>(SDL_GetPointerProperty(proprietes, cle, nullptr));
         if (texture) return texture;
 
