@@ -14,7 +14,7 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     SDL_Texture* image = IMG_LoadTexture(rendu, chemin.c_str());
     if (!image) SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
     return image;
-};
+}
 
 int main(int, char**) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -31,15 +31,15 @@ int main(int, char**) {
         return 1;
     }
 
-    SDL_Texture* imagePalet = chargerImage(rendu, "syulen.png");
+    SDL_Texture* imagePalet = chargerImage(rendu, "bullet.png");
     if (!imagePalet) {
         SDL_DestroyRenderer(rendu);
         SDL_DestroyWindow(fenetre);
         SDL_Quit();
         return 1;
     }
-    SDL_Texture* imageBalises = chargerImage(rendu, "balises.png");
-    if (!imagePalet) {
+    SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
+    if (!imageBalises) {
         SDL_DestroyRenderer(rendu);
         SDL_DestroyWindow(fenetre);
         SDL_Quit();

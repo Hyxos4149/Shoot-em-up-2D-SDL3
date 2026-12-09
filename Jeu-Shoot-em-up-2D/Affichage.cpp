@@ -19,7 +19,7 @@ namespace {
 
         const char* dossier = SDL_GetBasePath();
         if (!dossier) return nullptr;
-        const std::string chemin = std::string(dossier) + "assets/balises.png";
+        const std::string chemin = std::string(dossier) + "assets/CelestialObjects.png";
         texture = IMG_LoadTexture(rendu, chemin.c_str());
         if (!texture) {
             SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
@@ -88,7 +88,7 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Text
     return SDL_SetRenderDrawColor(r, 240, 240, 240, 255)
         && SDL_RenderDebugText(r, 16, 615, info.c_str())
         && SDL_RenderDebugText(r, 16, 638, aide)
-        && SDL_RenderDebugText(r, boutonRappel.x + 24, boutonRappel.y + 14, "Rappeler le palet")
+        && SDL_RenderDebugText(r, boutonRappel.x + 24, boutonRappel.y + 14, "Rappeler le bullet")
         && SDL_RenderPresent(r);
 }
 
