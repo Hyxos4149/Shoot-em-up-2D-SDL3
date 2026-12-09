@@ -56,7 +56,7 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Text
     if (!victoire) {
         const Disque& cible = jeu.balises[jeu.prises];
         // La planche contient quatre motifs de 32 × 32, de gauche à droite.
-        constexpr float cote = 32.0f;
+        constexpr float cote = 64.0f;
         const SDL_FRect source{ static_cast<float>(jeu.prises) * cote, 0, cote, cote };
         const SDL_FRect destination = rectangleCentre(cible.centre, cible.rayon);
         if (!SDL_RenderTexture(r, imageBalises, &source, &destination)) return false;
@@ -77,7 +77,7 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Text
         return false;
     }
 
-    const std::string info = "Balises : " + std::to_string(jeu.prises)
+    const std::string info = "Planet : " + std::to_string(jeu.prises)
         + "/4    Mur droit : " + jeu.piste.nomMurDroit();
     const char* aide = victoire ? "Victoire ! Espace : nouvelle partie"
         : "Fleches : bouger  Espace : frapper  R : rappel  M : mur";
