@@ -1,4 +1,4 @@
-#include "affichage.hpp"
+#include "affichage.h"
 #include <SDL3_image/SDL_image.h>
 #include <cmath>
 #include <string>
@@ -7,29 +7,6 @@ namespace {
     SDL_FRect rectangleCentre(Point centre, double rayon) {
         return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
                 static_cast<float>(2 * rayon), static_cast<float>(2 * rayon) };
-    }
-
-    // Une seule lecture du PNG par renderer. SDL libère ses textures avec le renderer.
-    SDL_Texture* obtenirPlanche(SDL_Renderer* rendu) {
-        const SDL_PropertiesID proprietes = SDL_GetRendererProperties(rendu);
-        if (!proprietes) return nullptr;
-        constexpr const char* cle = "La city des Stars.planche";
-        auto* texture = static_cast<SDL_Texture*>(SDL_GetPointerProperty(proprietes, cle, nullptr));
-        if (texture) return texture;
-
-        const char* dossier = SDL_GetBasePath();
-        if (!dossier) return nullptr;
-        const std::string chemin = std::string(dossier) + "assets/CelestialObjects.png";
-        texture = IMG_LoadTexture(rendu, chemin.c_str());
-        if (!texture) {
-            SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
-            return nullptr;
-        }
-        if (!SDL_SetPointerProperty(proprietes, cle, texture)) {
-            SDL_DestroyTexture(texture);
-            return nullptr;
-        }
-        return texture;
     }
 
     bool disque(SDL_Renderer* r, Point centre, int rayon) {
@@ -55,7 +32,6 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Text
         || !disque(r, jeu.joueur.centre, static_cast<int>(jeu.joueur.rayon))) return false;
     if (!victoire) {
         const Disque& cible = jeu.balises[jeu.prises];
-        // La planche contient quatre motifs de 32 × 32, de gauche à droite.
         constexpr float cote = 64.0f;
         const SDL_FRect source{ static_cast<float>(jeu.prises) * cote, 0, cote, cote };
         const SDL_FRect destination = rectangleCentre(cible.centre, cible.rayon);

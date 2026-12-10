@@ -10,10 +10,6 @@ SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
         return nullptr;
     }
-    const std::string chemin = std::string(base) + "assets/" + nom;
-    SDL_Texture* image = IMG_LoadTexture(rendu, chemin.c_str());
-    if (!image) SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
-    return image;
 }
 
 int main(int, char**) {
@@ -38,19 +34,8 @@ int main(int, char**) {
         SDL_Quit();
         return 1;
     }
-    SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
-    if (!imageBalises) {
-        SDL_DestroyRenderer(rendu);
-        SDL_DestroyWindow(fenetre);
-        SDL_Quit();
-        return 1;
-    }
 
     Jeu jeu;
-    bool clicArme = false;
-    constexpr double pas = 1.0 / 120.0;
-    double reserve = 0;
-    Uint64 precedent = SDL_GetTicksNS();
     bool actif = true;
     int sortie = 0;
     while (actif) {
