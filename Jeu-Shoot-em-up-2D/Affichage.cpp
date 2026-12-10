@@ -20,17 +20,29 @@ namespace {
     }
 }
 
-bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Texture* imageBalises) {
+bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet,
+    SDL_Texture* imageJoueur, SDL_Texture* imageBalises) {
     const bool victoire = jeu.phase == Phase::Victoire;
     if (!SDL_SetRenderDrawColor(r, 18, victoire ? 80 : 30, 48, 255)
         || !SDL_RenderClear(r)) return false;
+
+    // Zone joueur EN BAS (450x800)
     const SDL_FRect zone{ float(Jeu::zone.x), float(Jeu::zone.y),
                          float(Jeu::zone.largeur), float(Jeu::zone.hauteur) };
     if (!SDL_SetRenderDrawColor(r, 33, 54, 80, 255) || !SDL_RenderFillRect(r, &zone)
         || !SDL_SetRenderDrawColor(r, 105, 163, 230, 255) || !SDL_RenderRect(r, &zone)
-        || !SDL_RenderDebugText(r, zone.x + 8, zone.y + 8, "ZONE JOUEUR")
+        || !SDL_RenderDebugText(r, zone.x + 8, zone.y + 8, "ZONE JOUEUR")) return false;
+
+    // Joueur = chara.png (cercle bleu en secours)
+    if (imageJoueur) {
+        const SDL_FRect dest = rectangleCentre(jeu.joueur.centre, jeu.joueur.rayon);
+        if (!SDL_RenderTexture(r, imageJoueur, nullptr, &dest)) return false;
+    }
+    else if (!SDL_SetRenderDrawColor(r, 120, 180, 255, 255)
         || !disque(r, jeu.joueur.centre, static_cast<int>(jeu.joueur.rayon))) return false;
-    if (!victoire) {
+
+    // planete 
+        if (imageBalises && !victoire) {
         const Disque& cible = jeu.balises[jeu.prises];
         constexpr float cote = 64.0f;
         const SDL_FRect source{ static_cast<float>(jeu.prises) * cote, 0, cote, cote };
@@ -38,41 +50,27 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet, SDL_Text
         if (!SDL_RenderTexture(r, imageBalises, &source, &destination)) return false;
     }
 
+    // Palet = bullet.png + ligne de visee
     const Point pos = jeu.palet.centre;
     if (!SDL_SetRenderDrawColor(r, 255, 180, 65, 255)) return false;
     const Point direction = jeu.directionFrappe();
     if (jeu.aPortee() &&
-        !SDL_RenderLine(r, static_cast<float>(pos.x), static_cast<float>(pos.y),
-            static_cast<float>(pos.x + 65 * direction.x),
-            static_cast<float>(pos.y + 65 * direction.y))) return false;
+        !SDL_RenderLine(r, float(pos.x), float(pos.y),
+            float(pos.x + 65 * direction.x), float(pos.y + 65 * direction.y))) return false;
     if (imagePalet) {
         const SDL_FRect destination = rectangleCentre(pos, jeu.palet.rayon);
         if (!SDL_RenderTexture(r, imagePalet, nullptr, &destination)) return false;
     }
-    else if (!disque(r, pos, static_cast<int>(jeu.palet.rayon))) {
-        return false;
-    }
+    else if (!disque(r, pos, static_cast<int>(jeu.palet.rayon))) return false;
 
-    const std::string info = "Planet : " + std::to_string(jeu.prises)
-        + "/4    Mur droit : " + jeu.piste.nomMurDroit();
+    // HUD simplifie en bas
+    const std::string info = "Planet : " + std::to_string(jeu.prises) + "/4";
     const char* aide = victoire ? "Victoire ! Espace : nouvelle partie"
-        : "Fleches : bouger  Espace : frapper  R : rappel  M : mur";
+        : "Fleches : bouger  Espace : frapper  R : rappel";
     if (!SDL_SetRenderDrawColor(r, 31, 44, 64, 255)
-        || !SDL_RenderLine(r, 0, 600, 799, 600)
-        || !SDL_SetRenderDrawColor(r, victoire ? 44 : 61, 82, 105, 255)
-        || !SDL_RenderFillRect(r, &boutonRappel)) return false;
+        || !SDL_RenderLine(r, 0, 740, 449, 740)) return false;
     return SDL_SetRenderDrawColor(r, 240, 240, 240, 255)
-        && SDL_RenderDebugText(r, 16, 615, info.c_str())
-        && SDL_RenderDebugText(r, 16, 638, aide)
-        && SDL_RenderDebugText(r, boutonRappel.x + 24, boutonRappel.y + 14, "Rappeler le bullet")
+        && SDL_RenderDebugText(r, 12, 748, info.c_str())
+        && SDL_RenderDebugText(r, 12, 770, aide)
         && SDL_RenderPresent(r);
-}
-
-bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet) {
-    SDL_Texture* planche = obtenirPlanche(r);
-    return planche && dessiner(r, jeu, imagePalet, planche);
-}
-
-bool dessiner(SDL_Renderer* r, const Jeu& jeu) {
-    return dessiner(r, jeu, nullptr);
 }

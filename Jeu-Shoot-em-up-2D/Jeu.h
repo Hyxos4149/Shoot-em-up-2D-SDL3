@@ -5,7 +5,7 @@
 
 enum class Phase { Pret, EnVol, Victoire };
 
-struct Zone { double x, y, largeur, hauteur; };
+struct Zone {
     double x, y, largeur, hauteur;
 };
 
