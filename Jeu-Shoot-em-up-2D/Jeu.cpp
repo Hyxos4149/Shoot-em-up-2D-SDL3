@@ -1,4 +1,4 @@
-#include "jeu.hpp"
+#include "Jeu.h"
 #include <algorithm>
 #include <cmath>
 
@@ -44,7 +44,6 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         joueur.centre.y = std::clamp(joueur.centre.y + orientation.y * 190 * secondes,
             zone.y + joueur.rayon, zone.y + zone.hauteur - joueur.rayon);
     }
-
     if (phase != Phase::EnVol) return;
     const Contact contact = piste.avancer(palet, secondes, &balises[prises]);
     if (contact == Contact::Balise) {

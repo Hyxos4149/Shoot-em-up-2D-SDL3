@@ -10,14 +10,14 @@ struct Zone {
 };
 
 struct Jeu {
-    static constexpr Zone zone{ 20, 140, 220, 320 };
-    static constexpr Point remise{ 150, 300 };
-    Disque joueur{ {102, 300}, 15 };
+    static constexpr Zone zone{ 10, 580, 430, 180 };
+    static constexpr Point remise{ 225, 670 };
+    Disque joueur{ { 225, 670 }, 18 };
     Point orientation{ 1, 0 };
-    Piste piste{};
-    Palet palet{ remise, {0, 0}, 10 };
+    Piste piste{ 450, 800 };
+    Palet palet{ remise,{ 0, 0 }, 10 };
     std::array<Disque, 4> balises{ {
-        {{530,300},16}, {{700,110},16}, {{680,490},16}, {{420,180},16}
+        { { 110, 120 }, 16 },{ { 340, 90 }, 16 },{ { 330, 320 }, 16 },{ { 120, 400 }, 16 }
     } };
     std::size_t prises = 0;
     Phase phase = Phase::Pret;
