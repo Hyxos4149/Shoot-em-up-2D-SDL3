@@ -1,0 +1,5 @@
+# Format : enemyType <spawnDelay> <x> <y> <pv>
+
+planete 0.0 225 120 1
+planete 1.0 340 200 1
+planete 2.0 110 120 1

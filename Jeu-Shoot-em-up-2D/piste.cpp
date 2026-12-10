@@ -13,7 +13,7 @@ namespace {
     }
 
     // Intersection du trajet du centre avec la cible agrandie du rayon du palet.
-    double tempsCible(const Palet& p, const Disque& cible) {
+    double tempsCible(const Missile& p, const Disque& cible) {
         const double dx = p.centre.x - cible.centre.x;
         const double dy = p.centre.y - cible.centre.y;
         const double rayon = p.rayon + cible.rayon;
@@ -40,34 +40,19 @@ void Piste::changerMateriau() {
     }
 }
 
-Contact Piste::avancer(Palet& p, double duree, const Disque* cible) const {
-    while (duree > 0) {
-        const double tx = tempsMur(p.centre.x, p.vitesse.x, p.rayon, largeur - p.rayon);
-        const double ty = tempsMur(p.centre.y, p.vitesse.y, p.rayon, hauteur - p.rayon);
-        const double mur = std::min(tx, ty);
-        const double prise = cible ? tempsCible(p, *cible) : infini;
-        const double trajet = std::min({ prise, mur, duree });
-        p.centre.x += p.vitesse.x * trajet;
-        p.centre.y += p.vitesse.y * trajet;
-        duree -= trajet;
-        if (trajet == prise) return Contact::Balise;
-        if (trajet < mur) break;
+Contact Piste::avancer(Missile& p, double duree, const Disque* cible) const {
+    // Temps avant de toucher la balise (infini s'il n'y a pas de cible)
+    const double prise = cible ? tempsCible(p, *cible) : infini;
+    const double trajet = std::min(prise, duree);
 
-        if (tx == mur) {
-            const bool versDroite = p.vitesse.x > 0;
-            p.centre.x = versDroite ? largeur - p.rayon : p.rayon;
-            const Materiau& surface = versDroite ? *droite : static_cast<const Materiau&>(bord);
-            const Reponse reponse = surface.choc(p.vitesse.x);
-            if (reponse.arret) {
-                p.vitesse = { 0, 0 };
-                return Contact::Absorption;
-            }
-            p.vitesse.x = reponse.normale;
-        }
-        if (ty == mur) {
-            p.centre.y = p.vitesse.y > 0 ? hauteur - p.rayon : p.rayon;
-            p.vitesse.y = bord.choc(p.vitesse.y).normale;
-        }
-    }
-    return Contact::Aucun;
+    // Le missile avance en ligne droite
+    p.centre.x += p.vitesse.x * trajet;
+    p.centre.y += p.vitesse.y * trajet;
+
+    if (trajet == prise) return Contact::Balise;
+
+    // Le missile est sorti quand il est entièrement hors de l'écran
+    const bool dehors = p.centre.x + p.rayon < 0 || p.centre.x - p.rayon > largeur
+                        || p.centre.y + p.rayon < 0 || p.centre.y - p.rayon > hauteur;
+    return dehors ? Contact::Sortie : Contact::Aucun;
 }

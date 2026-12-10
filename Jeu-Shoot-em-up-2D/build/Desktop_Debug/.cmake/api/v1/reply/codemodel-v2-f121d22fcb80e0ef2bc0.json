@@ -7,7 +7,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "PkgConfig::PC_LIBUNWIND::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-PkgConfig__PC_LIBUNWIND-Debug-04d10086d1a18da27ac1.json",
+					"jsonFile" : "target-PkgConfig__PC_LIBUNWIND-Debug-f3dcd408fa3d97caa934.json",
 					"name" : "PkgConfig::PC_LIBUNWIND",
 					"projectIndex" : 0
 				},
@@ -61,7 +61,8 @@
 					"source" : ".",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -84,7 +85,8 @@
 					"name" : "Shoot_em_up_2D_SDL3",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -93,8 +95,15 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "Shoot_em_up_2D_SDL3::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Shoot_em_up_2D_SDL3-Debug-294c45b5866fd2ed42cd.json",
+					"jsonFile" : "target-Shoot_em_up_2D_SDL3-Debug-1b357701bd37f29a1cdf.json",
 					"name" : "Shoot_em_up_2D_SDL3",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "copie_assets::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-copie_assets-Debug-91337a3d7bc21509baca.json",
+					"name" : "copie_assets",
 					"projectIndex" : 0
 				}
 			]

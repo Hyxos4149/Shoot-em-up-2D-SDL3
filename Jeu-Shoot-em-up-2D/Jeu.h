@@ -1,7 +1,8 @@
 #pragma once
 #include "piste.hpp"
-#include <array>
+#include "vagues.h"
 #include <cstddef>
+#include <vector>
 
 enum class Phase { Pret, EnVol, Victoire };
 
@@ -11,19 +12,19 @@ struct Zone {
 
 struct Jeu {
     static constexpr Zone zone{ 10, 580, 430, 180 };
-    static constexpr Point remise{ 225, 670 };
+    static constexpr double hauteurEcran = 800;
     Disque joueur{ { 225, 670 }, 18 };
     Point orientation{ 1, 0 };
     Piste piste{ 450, 800 };
-    Palet palet{ remise,{ 0, 0 }, 10 };
-    std::array<Disque, 4> balises{ {
-        { { 110, 120 }, 16 },{ { 340, 90 }, 16 },{ { 330, 320 }, 16 },{ { 120, 400 }, 16 }
-    } };
-    std::size_t prises = 0;
+    std::vector<Missile> missiles;
+    std::vector<Vague> vagues;           // rempli par le parser (main.cpp)
+    std::vector<Ennemi> ennemis;         // ennemis actuellement à l'écran
+    std::size_t vagueCourante = 0;
+    std::size_t prochaine = 0;           // index de la prochaine apparition de la vague
+    double tempsVague = 0;               // temps écoulé depuis le début de la vague
     Phase phase = Phase::Pret;
-    bool aPortee() const;
-    Point directionFrappe() const;
     void espace();
     void rappeler();
+    void recommencer();
     void avancer(double secondes, int dx, int dy);
 };

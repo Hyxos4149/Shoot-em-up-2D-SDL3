@@ -2,6 +2,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <cmath>
 #include <string>
+#include <algorithm>
 
 namespace {
     SDL_FRect rectangleCentre(Point centre, double rayon) {
@@ -20,7 +21,7 @@ namespace {
     }
 }
 
-bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet,
+bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
     SDL_Texture* imageJoueur, SDL_Texture* imageBalises) {
     const bool victoire = jeu.phase == Phase::Victoire;
     if (!SDL_SetRenderDrawColor(r, 18, victoire ? 80 : 30, 48, 255)
@@ -41,30 +42,31 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imagePalet,
     else if (!SDL_SetRenderDrawColor(r, 120, 180, 255, 255)
         || !disque(r, jeu.joueur.centre, static_cast<int>(jeu.joueur.rayon))) return false;
 
-    // planete 
-        if (imageBalises && !victoire) {
-        const Disque& cible = jeu.balises[jeu.prises];
-        constexpr float cote = 64.0f;
-        const SDL_FRect source{ static_cast<float>(jeu.prises) * cote, 0, cote, cote };
-        const SDL_FRect destination = rectangleCentre(cible.centre, cible.rayon);
-        if (!SDL_RenderTexture(r, imageBalises, &source, &destination)) return false;
+    // Ennemis : première case de la planche si disponible, sinon disque rouge
+    for (const Ennemi& e : jeu.ennemis) {
+        if (imageBalises) {
+            const SDL_FRect source{ 0, 0, 64, 64 };
+            const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
+            if (!SDL_RenderTexture(r, imageBalises, &source, &destination)) return false;
+        }
+        else if (!SDL_SetRenderDrawColor(r, 220, 70, 70, 255)
+                 || !disque(r, e.corps.centre, static_cast<int>(e.corps.rayon))) return false;
     }
-
-    // Palet = bullet.png + ligne de visee
-    const Point pos = jeu.palet.centre;
-    if (!SDL_SetRenderDrawColor(r, 255, 180, 65, 255)) return false;
-    const Point direction = jeu.directionFrappe();
-    if (jeu.aPortee() &&
-        !SDL_RenderLine(r, float(pos.x), float(pos.y),
-            float(pos.x + 65 * direction.x), float(pos.y + 65 * direction.y))) return false;
-    if (imagePalet) {
-        const SDL_FRect destination = rectangleCentre(pos, jeu.palet.rayon);
-        if (!SDL_RenderTexture(r, imagePalet, nullptr, &destination)) return false;
+    // Missile = bullet.png + ligne de visee
+    // Missiles : texture si disponible, sinon disque orange
+    for (const Missile& m : jeu.missiles) {
+        if (imageMissile) {
+            const SDL_FRect destination = rectangleCentre(m.centre, m.rayon);
+            if (!SDL_RenderTexture(r, imageMissile, nullptr, &destination)) return false;
+        }
+        else if (!SDL_SetRenderDrawColor(r, 255, 180, 65, 255)
+                 || !disque(r, m.centre, static_cast<int>(m.rayon))) return false;
     }
-    else if (!disque(r, pos, static_cast<int>(jeu.palet.rayon))) return false;
 
     // HUD simplifie en bas
-    const std::string info = "Planet : " + std::to_string(jeu.prises) + "/4";
+    const std::string info = "Vague : "
+                             + std::to_string(std::min(jeu.vagueCourante + 1, jeu.vagues.size()))
+                             + "/" + std::to_string(jeu.vagues.size());
     const char* aide = victoire ? "Victoire ! Espace : nouvelle partie"
         : "Fleches : bouger  Espace : frapper  R : rappel";
     if (!SDL_SetRenderDrawColor(r, 31, 44, 64, 255)

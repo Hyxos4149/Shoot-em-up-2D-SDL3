@@ -2,60 +2,93 @@
 #include <algorithm>
 #include <cmath>
 
-bool Jeu::aPortee() const {
-    return phase != Phase::Victoire &&
-        std::hypot(palet.centre.x - joueur.centre.x, palet.centre.y - joueur.centre.y)
-        <= joueur.rayon + palet.rayon + 8;
-}
-
-Point Jeu::directionFrappe() const {
-    const double dx = palet.centre.x - joueur.centre.x;
-    const double dy = palet.centre.y - joueur.centre.y;
-    const double distance = std::hypot(dx, dy);
-    if (distance < 1e-8) return orientation;
-    return { dx / distance, dy / distance };
-}
-
 void Jeu::rappeler() {
     if (phase == Phase::Victoire) return;
-    palet.centre = remise;
-    palet.vitesse = { 0, 0 };
+    missiles.clear();
     phase = Phase::Pret;
 }
 
 void Jeu::espace() {
     if (phase == Phase::Victoire) {
-        *this = Jeu{};
+        recommencer();
+        return;
     }
-    else if (aPortee()) {
-        const Point direction = directionFrappe();
-        palet.vitesse = { 360 * direction.x, 360 * direction.y };
-        phase = Phase::EnVol;
-    }
+
+    constexpr double decalage = 14;   // distance entre le centre du vaisseau et chaque missile
+
+    Missile gauche;
+    gauche.centre = { joueur.centre.x - decalage, joueur.centre.y };
+    gauche.vitesse = { 0, -360 };
+    gauche.rayon = 25;
+
+    Missile droite = gauche;          // copie du premier, puis on change seulement la position
+    droite.centre.x = joueur.centre.x + decalage;
+
+    missiles.push_back(gauche);
+    missiles.push_back(droite);
+    phase = Phase::EnVol;
 }
 
 void Jeu::avancer(double secondes, int dx, int dy) {
-    if (phase == Phase::Victoire) return;
+    if (phase == Phase::Victoire || vagueCourante >= vagues.size()) return;
+
+    // --- Joueur ---
     const double norme = std::hypot(dx, dy);
     if (norme > 0) {
         orientation = { dx / norme, dy / norme };
         joueur.centre.x = std::clamp(joueur.centre.x + orientation.x * 190 * secondes,
-            zone.x + joueur.rayon, zone.x + zone.largeur - joueur.rayon);
+                                     zone.x + joueur.rayon, zone.x + zone.largeur - joueur.rayon);
         joueur.centre.y = std::clamp(joueur.centre.y + orientation.y * 190 * secondes,
-            zone.y + joueur.rayon, zone.y + zone.hauteur - joueur.rayon);
+                                     zone.y + joueur.rayon, zone.y + zone.hauteur - joueur.rayon);
     }
-    if (phase != Phase::EnVol) return;
-    const Contact contact = piste.avancer(palet, secondes, &balises[prises]);
-    if (contact == Contact::Balise) {
-        ++prises;
-        if (prises == balises.size()) {
-            palet.vitesse = { 0, 0 };
-            phase = Phase::Victoire;
-            return;
+
+    // --- Apparition des ennemis de la vague en cours ---
+    const std::vector<Apparition>& apparitions = vagues[vagueCourante].apparitions;
+    tempsVague += secondes;
+    while (prochaine < apparitions.size() && apparitions[prochaine].delai <= tempsVague) {
+        const Apparition& a = apparitions[prochaine++];
+        ennemis.push_back({ { a.position, 16 }, a.vitesseY, a.pv, a.type });
+    }
+
+    // --- Descente des ennemis ---
+    for (Ennemi& e : ennemis) e.corps.centre.y += e.vitesseY * secondes;
+
+    // --- Missiles : avance, sortie d'écran, collision avec les ennemis ---
+    for (std::size_t i = 0; i < missiles.size(); ) {
+        bool detruit = piste.avancer(missiles[i], secondes) == Contact::Sortie;
+        for (Ennemi& e : ennemis) {
+            if (detruit) break;
+            const double distance = std::hypot(missiles[i].centre.x - e.corps.centre.x,
+                                               missiles[i].centre.y - e.corps.centre.y);
+            if (distance <= missiles[i].rayon + e.corps.rayon) {
+                --e.pv;            // l'ennemi perd un point de vie
+                detruit = true;    // le missile est consommé
+            }
         }
-        rappeler();
+        if (detruit) missiles.erase(missiles.begin() + i);
+        else ++i;
     }
-    else if (contact == Contact::Absorption) {
-        rappeler();
+
+    // --- Retire les ennemis morts ou sortis par le bas ---
+    ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(),
+                                 [](const Ennemi& e) {
+                                     return e.pv <= 0 || e.corps.centre.y - e.corps.rayon > hauteurEcran;
+                                 }), ennemis.end());
+
+    // --- Vague terminée : tout est apparu et plus aucun ennemi ---
+    if (prochaine >= apparitions.size() && ennemis.empty()) {
+        ++vagueCourante;
+        prochaine = 0;
+        tempsVague = 0;
+        if (vagueCourante >= vagues.size()) {
+            missiles.clear();
+            phase = Phase::Victoire;
+        }
     }
+}
+
+void Jeu::recommencer() {
+    std::vector<Vague> sauvegarde = std::move(vagues);   // garde les vagues chargées
+    *this = Jeu{};
+    vagues = std::move(sauvegarde);
 }

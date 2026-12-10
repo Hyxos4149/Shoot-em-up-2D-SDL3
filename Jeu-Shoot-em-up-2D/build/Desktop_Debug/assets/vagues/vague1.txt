@@ -1,0 +1,6 @@
+# Format : planete <delai> <x> <y> <pv>
+# delai = secondes après le début de la vague
+
+planete 0.0 225 120 1
+planete 1.0 340 200 1
+planete 2.0 110 120 1

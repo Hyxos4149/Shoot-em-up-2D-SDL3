@@ -4,6 +4,7 @@
 #include <algorithm>
 #include "SDL3_image/SDL_image.h"
 #include <string>
+#include "vagues.h"
 
 SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     const char* base = SDL_GetBasePath();
@@ -32,11 +33,21 @@ int main(int, char**) {
         return 1;
     }
 
-    SDL_Texture* imagePalet = chargerImage(rendu, "bullet.png");
+    Jeu jeu;
+    const char* base = SDL_GetBasePath();
+    std::string erreur;
+    if (!base || !chargerVagues(std::string(base) + "assets/vagues/", jeu.vagues, erreur)) {
+        SDL_Log("Vagues : %s", erreur.c_str());
+        SDL_DestroyRenderer(rendu);
+        SDL_DestroyWindow(fenetre);
+        SDL_Quit();
+        return 1;
+    }
+
+    SDL_Texture* imageMissile = chargerImage(rendu, "bullet.png");
     SDL_Texture* imageJoueur = chargerImage(rendu, "chara.png");
     SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
 
-    Jeu jeu;
     constexpr double pas = 1.0 / 120.0;
     double reserve = 0;
     Uint64 precedent = SDL_GetTicksNS();
@@ -51,7 +62,6 @@ int main(int, char**) {
             case SDL_SCANCODE_ESCAPE: actif = false; break;
             case SDL_SCANCODE_SPACE: jeu.espace(); break;
             case SDL_SCANCODE_R: jeu.rappeler(); break;
-            case SDL_SCANCODE_M: jeu.piste.changerMateriau(); break;
             default: break;
             }
         }
@@ -66,14 +76,14 @@ int main(int, char**) {
             jeu.avancer(pas, dx, dy);
             reserve -= pas;
         }
-        if (!dessiner(rendu, jeu, imagePalet, imageJoueur, imageBalises)) {
+        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imageBalises)) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
             break;
         }
         SDL_Delay(8);
     }
-    SDL_DestroyTexture(imagePalet);
+    SDL_DestroyTexture(imageMissile);
     SDL_DestroyTexture(imageJoueur);
     SDL_DestroyTexture(imageBalises);
     SDL_DestroyRenderer(rendu);

@@ -49,18 +49,18 @@ cmake_ninja_workdir = /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-S
 
 build cmake_object_order_depends_target_Shoot_em_up_2D_SDL3: phony || copie_assets
 
-build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Affichage.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Jeu.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o.d
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o.d
   FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
   INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
   OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
   OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
   TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
 
-build CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/Jeu.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/affichage.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/affichage.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o.d
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/affichage.cpp.o.d
   FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
   INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
   OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
@@ -112,6 +112,15 @@ build CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o: CXX_COMPILER__Shoot_em_up_
   OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
   TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
 
+build CMakeFiles/Shoot_em_up_2D_SDL3.dir/vagues.cpp.o: CXX_COMPILER__Shoot_em_up_2D_SDL3_unscanned_Debug /home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/vagues.cpp || cmake_object_order_depends_target_Shoot_em_up_2D_SDL3
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/vagues.cpp.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -I/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D
+  OBJECT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  OBJECT_FILE_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/Shoot_em_up_2D_SDL3.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target Shoot_em_up_2D_SDL3
@@ -120,7 +129,7 @@ build CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o: CXX_COMPILER__Shoot_em_up_
 #############################################
 # Link the executable Shoot_em_up_2D_SDL3
 
-build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMakeFiles/Shoot_em_up_2D_SDL3.dir/Affichage.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22 || copie_assets
+build Shoot_em_up_2D_SDL3: CXX_EXECUTABLE_LINKER__Shoot_em_up_2D_SDL3_Debug CMakeFiles/Shoot_em_up_2D_SDL3.dir/Jeu.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/affichage.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/enemy.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/entity.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/hero.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/main.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/piste.cpp.o CMakeFiles/Shoot_em_up_2D_SDL3.dir/vagues.cpp.o | /usr/lib/libSDL3_image.so.0.4.8 /usr/lib/libSDL3.so.0.4.22 || copie_assets
   CONFIG = Debug
   DEP_FILE = CMakeFiles/Shoot_em_up_2D_SDL3.dir/link.d
   FLAGS = -g
