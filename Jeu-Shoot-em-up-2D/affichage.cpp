@@ -19,13 +19,32 @@ namespace {
         }
         return true;
     }
+
+    // Dessine un calque deux fois côte à côte pour qu'il se répète sans coupure
+    // Dessine un calque deux fois l'un au-dessus de l'autre pour qu'il défile vers le bas sans coupure
+    bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camera) {
+        if (!plan.texture) return true;               // image absente : on ignore ce calque
+        const double decalage = std::fmod(camera * plan.facteur, haauteur);
+        SDL_FRect destination{ 0, static_cast<float>(decalage), laargeur, haauteur };
+        if (!SDL_RenderTexture(rendu, plan.texture, nullptr, &destination)) return false;
+        destination.y -= haauteur;                    // deuxième copie juste au-dessus
+        return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
+    }
 }
 
 bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
-    SDL_Texture* imageJoueur, SDL_Texture* imageBalises) {
+        SDL_Texture* imageJoueur, SDL_Texture* imageBalises,
+        const std::array<Calque, 2>& plans, double camera) {
+
+
+
     const bool victoire = jeu.phase == Phase::Victoire;
     if (!SDL_SetRenderDrawColor(r, 18, victoire ? 80 : 30, 48, 255)
         || !SDL_RenderClear(r)) return false;
+
+    // Fond parallaxe : du plus lointain au plus proche
+    for (const Calque& plan : plans)
+        if (!dessinerCalque(r, plan, camera)) return false;
 
     // Zone joueur EN BAS (450x800)
     const SDL_FRect zone{ float(Jeu::zone.x), float(Jeu::zone.y),

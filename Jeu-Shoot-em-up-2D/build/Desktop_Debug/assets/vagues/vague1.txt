@@ -1,5 +1,4 @@
-# Format : planete <delai> <x> <y> <pv>
-# delai = secondes après le début de la vague
+# Format : enemyType <spawnDelay> <x> <y> <pv>
 
 planete 0.0 225 120 1
 planete 1.0 340 200 1
