@@ -4,6 +4,7 @@
 #include <vector>
 
 enum class TypeEnnemi { Planete };
+constexpr double rayonEnnemies = 24;   // rayon d'une planète en pixels
 
 // Une ligne "ennemi" du fichier : quand et où il apparaît
 struct Apparition {
