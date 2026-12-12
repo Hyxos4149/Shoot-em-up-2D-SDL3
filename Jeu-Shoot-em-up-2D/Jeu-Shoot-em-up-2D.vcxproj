@@ -162,6 +162,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="Jeu.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="piste.cpp" />
+    <ClCompile Include="vagues.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Affichage.h" />
@@ -171,6 +172,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="Jeu.h" />
     <ClInclude Include="materiau.hpp" />
     <ClInclude Include="piste.hpp" />
+    <ClInclude Include="vagues.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

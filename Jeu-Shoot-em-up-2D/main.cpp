@@ -50,8 +50,9 @@ int main(int, char**) {
     SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
 
     std::array<Calque, 2> plans{{
-        { "miasma_abstract_purple.png", 0.25 },
-        { "parallaxe_galaxie.png", 0.60 }
+        { "twinkle_space_black.png", 0.25 },
+        { "parallaxe_galaxie.png", 0.60 },
+       // { "miasma_abstract_purple_reverse.png", 0.25 }
     }};
     for (Calque& plan : plans) plan.texture = chargerImage(rendu, plan.fichier);
     double camera = 0;
