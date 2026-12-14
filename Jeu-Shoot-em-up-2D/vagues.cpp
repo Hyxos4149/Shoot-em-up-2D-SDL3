@@ -32,7 +32,7 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
         Apparition a{};
         a.type = TypeEnnemi::Planete;
         a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
-        if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite)) {
+        if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
             erreur = lieu + "planete attend : delai x y pv sprite";
             return false;
         }
