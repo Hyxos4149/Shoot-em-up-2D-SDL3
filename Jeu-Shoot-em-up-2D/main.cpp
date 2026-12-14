@@ -67,9 +67,8 @@ int main(int, char**) {
             if (e.type == SDL_EVENT_QUIT) actif = false;
             if (e.type != SDL_EVENT_KEY_DOWN || e.key.repeat) continue;
             switch (e.key.scancode) {
-            case SDL_SCANCODE_ESCAPE: actif = false; break;
             case SDL_SCANCODE_SPACE: jeu.espace(); break;
-            case SDL_SCANCODE_M: jeu.rappeler(); break;
+            case SDL_SCANCODE_ESCAPE: jeu.menu(); break;
             default: break;
             }
         }

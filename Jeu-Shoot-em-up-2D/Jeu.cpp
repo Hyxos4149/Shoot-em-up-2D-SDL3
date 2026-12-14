@@ -3,7 +3,7 @@
 #include <cmath>
 #include <iostream>
 
-void Jeu::rappeler() {
+void Jeu::menu() {
     if (phase == Phase::Victoire) return;
     missiles.clear();
     phase = Phase::Pret;

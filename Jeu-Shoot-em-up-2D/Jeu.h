@@ -24,7 +24,7 @@ struct Jeu {
     double tempsVague = 0;               // temps écoulé depuis le début de la vague
     Phase phase = Phase::Pret;
     void espace();
-    void rappeler();
+    void menu();
     void recommencer();
     void avancer(double secondes, int dx, int dy);
 };
