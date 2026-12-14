@@ -52,7 +52,6 @@ int main(int, char**) {
     std::array<Calque, 2> plans{{
         { "twinkle_space_black.png", 0.25 },
         { "parallaxe_galaxie.png", 0.60 },
-       // { "miasma_abstract_purple_reverse.png", 0.25 }
     }};
     for (Calque& plan : plans) plan.texture = chargerImage(rendu, plan.fichier);
     double camera = 0;

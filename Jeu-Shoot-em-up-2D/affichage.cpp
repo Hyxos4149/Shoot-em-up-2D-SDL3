@@ -7,7 +7,7 @@
 namespace {
     SDL_FRect rectangleCentre(Point centre, double rayon) {
         return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
-                static_cast<float>(2 * rayon), static_cast<float>(2 * rayon) };
+                static_cast<float>(3 * rayon), static_cast<float>(3 * rayon) };
     }
 
     bool disque(SDL_Renderer* r, Point centre, int rayon) {
