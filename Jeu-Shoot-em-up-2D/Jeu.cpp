@@ -42,14 +42,14 @@ void Jeu::avancer(double secondes, int dx, int dy) {
     if (ecran != Ecran::Jeu) return;   // menu ou pause : rien ne bouge
     if (phase == Phase::Victoire || vagueCourante >= vagues.size()) return;
 
-    // --- Joueur ---
+    // --- Joueur (MODIF : déplacement sur tout l'écran, au-dessus du HUD) ---
     const double norme = std::hypot(dx, dy);
     if (norme > 0) {
         orientation = { dx / norme, dy / norme };
         joueur.centre.x = std::clamp(joueur.centre.x + orientation.x * 190 * secondes,
-            zone.x + joueur.rayon, zone.x + zone.largeur - joueur.rayon);
+            joueur.rayon, largeurEcran - joueur.rayon);
         joueur.centre.y = std::clamp(joueur.centre.y + orientation.y * 190 * secondes,
-            zone.y + joueur.rayon, zone.y + zone.hauteur - joueur.rayon);
+            limiteHaut + joueur.rayon, limiteBas - joueur.rayon);
     }
 
     // --- Apparition des ennemis de la vague en cours ---

@@ -76,13 +76,7 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
     for (const Calque& plan : plans)
         if (!dessinerCalque(r, plan, camera)) return false;
 
-    // Zone joueur EN BAS
-    const SDL_FRect zone{ float(Jeu::zone.x), float(Jeu::zone.y),
-                          float(Jeu::zone.largeur), float(Jeu::zone.hauteur) };
-    if (!SDL_SetRenderDrawColor(r, 33, 54, 80, 255) || !SDL_RenderFillRect(r, &zone)
-        || !SDL_SetRenderDrawColor(r, 105, 163, 230, 255) || !SDL_RenderRect(r, &zone)
-        || !SDL_RenderDebugText(r, zone.x + 8, zone.y + 8, "ZONE JOUEUR"))
-        return false;
+    // MODIF : la zone joueur n'est plus dessinée
 
     // Joueur
     if (imageJoueur) {
@@ -145,8 +139,8 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
             || !bouton(r, ui.boutonContinue, boutonContinue, "CONTINUE")
             || !bouton(r, ui.boutonMenu, boutonRetourMenu, "MENU")
             || !SDL_SetRenderDrawColor(r, 230, 230, 230, 255)
-            || !texteCentre(r, 560, "Espace : reprendre")
-            || !texteCentre(r, 585, "Echap : menu (partie non sauvegardee)"))
+            || !texteCentre(r, 540, "Espace : reprendre")
+            || !texteCentre(r, 565, "Echap : menu (partie non sauvegardee)"))
             return false;
     }
 

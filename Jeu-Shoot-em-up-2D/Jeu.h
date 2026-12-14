@@ -7,13 +7,11 @@
 enum class Phase { Pret, EnVol, Victoire };
 enum class Ecran { Menu, Jeu, Pause };
 
-struct Zone {
-    double x, y, largeur, hauteur;
-};
-
 struct Jeu {
-    static constexpr Zone zone{ 10, 580, 430, 180 };
+    static constexpr double largeurEcran = 450;
     static constexpr double hauteurEcran = 800;
+    static constexpr double limiteHaut = 0;     // MODIF : le joueur peut monter jusqu'en haut
+    static constexpr double limiteBas = 740;   // MODIF : ligne du HUD
 
     Disque joueur{ { 225, 670 }, 18 };
     Point orientation{ 1, 0 };
