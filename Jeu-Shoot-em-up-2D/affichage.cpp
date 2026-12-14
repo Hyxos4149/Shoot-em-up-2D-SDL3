@@ -83,9 +83,10 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
     }
 
     // HUD simplifie en bas
-    const std::string info = "Vague : echap : Quitter"
+    const std::string info = "Vague : "
                              + std::to_string(std::min(jeu.vagueCourante + 1, jeu.vagues.size()))
-                             + "/" + std::to_string(jeu.vagues.size());
+                             + "/" + std::to_string(jeu.vagues.size())
+                             + "  Echap : Quitter";
     const char* aide = victoire ? "Victoire ! Espace : nouvelle partie"
         : "ZQSD : bouger  Espace : frapper TAB : Menu";
     if (!SDL_SetRenderDrawColor(r, 31, 44, 64, 255)

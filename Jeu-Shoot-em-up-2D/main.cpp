@@ -69,7 +69,7 @@ int main(int, char**) {
             switch (e.key.scancode) {
             case SDL_SCANCODE_ESCAPE: actif = false; break;
             case SDL_SCANCODE_SPACE: jeu.espace(); break;
-            case SDL_SCANCODE_R: jeu.rappeler(); break;
+            case SDL_SCANCODE_M: jeu.rappeler(); break;
             default: break;
             }
         }
@@ -79,8 +79,8 @@ int main(int, char**) {
         reserve += ecoule;
         precedent = maintenant;
         const bool* touches = SDL_GetKeyboardState(nullptr);
-        const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-        const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+        const int dx = touches[SDL_SCANCODE_D] - touches[SDL_SCANCODE_A];
+        const int dy = touches[SDL_SCANCODE_S] - touches[SDL_SCANCODE_W];
         camera += 200.0 * ecoule;          // défilement continu, indépendant du joueur
         while (reserve >= pas) {
             jeu.avancer(pas, dx, dy);
