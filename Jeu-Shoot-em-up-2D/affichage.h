@@ -13,6 +13,21 @@ struct Calque {
     SDL_Texture* texture = nullptr;
 };
 
-bool dessiner(SDL_Renderer* rendu, const Jeu& jeu, SDL_Texture* imageMissile,
-              SDL_Texture* imageJoueur, SDL_Texture* imagePlanetes,
-              const std::array<Calque, 2>& plans, double camera);
+// Images de l'interface (menu / pause)
+struct Interface {
+    SDL_Texture* fondMenu = nullptr;        // menu.png (image 450x800 avec le bouton play dessiné)
+    SDL_Texture* iconePause = nullptr;      // pause.png
+    SDL_Texture* boutonMenu = nullptr;      // bouton_menu.png
+    SDL_Texture* boutonContinue = nullptr;  // bouton_continue.png
+};
+
+// Zones cliquables ("carrés invisibles") : x, y, largeur, hauteur
+inline constexpr SDL_FRect boutonPlay{ 152, 325, 147, 146 };  // sur le bouton play de menu.png
+inline constexpr SDL_FRect boutonPause{ 400, 10, 40, 40 };    // icône pause en haut à droite
+inline constexpr SDL_FRect boutonContinue{ 105, 330, 240, 80 };
+inline constexpr SDL_FRect boutonRetourMenu{ 105, 430, 240, 80 };
+
+bool dessiner(SDL_Renderer* rendu, const Jeu& jeu,
+    SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
+    SDL_Texture* imagePlanetes, const std::array<Calque, 2>& plans,
+    double camera, const Interface& ui);
