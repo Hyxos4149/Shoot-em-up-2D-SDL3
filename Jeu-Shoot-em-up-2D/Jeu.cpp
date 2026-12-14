@@ -1,6 +1,7 @@
 #include "Jeu.h"
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 
 void Jeu::rappeler() {
     if (phase == Phase::Victoire) return;
@@ -47,7 +48,8 @@ void Jeu::avancer(double secondes, int dx, int dy) {
     tempsVague += secondes;
     while (prochaine < apparitions.size() && apparitions[prochaine].delai <= tempsVague) {
         const Apparition& a = apparitions[prochaine++];
-        ennemis.push_back({ { a.position, rayonEnnemies }, a.vitesseY, a.pv, a.type });
+        ennemis.push_back({ { a.position, rayonEnnemies }, a.vitesseY, a.pv, a.type, a.sprite});
+        std::cout << a.sprite;
     }
 
     // --- Descente des ennemis ---

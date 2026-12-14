@@ -13,6 +13,7 @@ struct Apparition {
     Point position;
     double vitesseY;  // vitesse de descente en px/s
     int pv;
+    int sprite;
 };
 
 struct Vague {
@@ -25,6 +26,7 @@ struct Ennemi {
     double vitesseY;
     int pv;
     TypeEnnemi type;
+    int sprite;
 };
 
 /// Lit UN fichier de vague. Renvoie false et remplit "erreur" si le fichier est invalide.

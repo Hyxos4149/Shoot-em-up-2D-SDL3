@@ -3,6 +3,7 @@
 #include <cmath>
 #include <string>
 #include <algorithm>
+#include "vagues.h"
 
 namespace {
     SDL_FRect rectangleCentre(Point centre, double rayon) {
@@ -64,7 +65,8 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
     // Ennemis : première case de la planche si disponible, sinon disque rouge
     for (const Ennemi& e : jeu.ennemis) {
         if (imagePlanet) {
-            const SDL_FRect source{0, 0, 64, 64 };
+            Apparition a{};
+            const SDL_FRect source{64 * e.sprite, 0, 64, 64 };
             const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
             if (!SDL_RenderTexture(r, imagePlanet, &source, &destination)) return false;
         }
