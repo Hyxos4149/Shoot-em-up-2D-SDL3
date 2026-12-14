@@ -9,7 +9,7 @@ struct Missile {
     Point vitesse{0, 0};
     double rayon = 10;
 };
-enum class Contact { Aucun, Balise, Absorption, Sortie };
+enum class Contact { Aucun, planete, Absorption, Sortie };
 
 class Piste {
 public:

@@ -33,7 +33,7 @@ namespace {
 }
 
 bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
-        SDL_Texture* imageJoueur, SDL_Texture* imageBalises,
+        SDL_Texture* imageJoueur, SDL_Texture* imagePlanetes,
         const std::array<Calque, 2>& plans, double camera) {
 
 
@@ -63,10 +63,10 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile,
 
     // Ennemis : première case de la planche si disponible, sinon disque rouge
     for (const Ennemi& e : jeu.ennemis) {
-        if (imageBalises) {
+        if (imagePlanetes) {
             const SDL_FRect source{0, 0, 64, 64 };
             const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
-            if (!SDL_RenderTexture(r, imageBalises, &source, &destination)) return false;
+            if (!SDL_RenderTexture(r, imagePlanetes, &source, &destination)) return false;
         }
         else if (!SDL_SetRenderDrawColor(r, 220, 70, 70, 255)
                  || !disque(r, e.corps.centre, static_cast<int>(e.corps.rayon))) return false;

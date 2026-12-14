@@ -16,7 +16,7 @@ struct Jeu {
     Point orientation{1, 0};
     Piste piste{};
     Palet palet{remise, {0, 0}, 10};
-    std::array<Disque, 4> balises{{
+    std::array<Disque, 4> planetes{{
         {{530,300},16}, {{700,110},16}, {{680,490},16}, {{420,180},16}
     }};
     std::size_t prises = 0;

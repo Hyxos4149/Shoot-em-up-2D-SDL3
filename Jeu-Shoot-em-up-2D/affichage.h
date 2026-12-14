@@ -14,5 +14,5 @@ struct Calque {
 };
 
 bool dessiner(SDL_Renderer* rendu, const Jeu& jeu, SDL_Texture* imageMissile,
-              SDL_Texture* imageJoueur, SDL_Texture* imageBalises,
+              SDL_Texture* imageJoueur, SDL_Texture* imagePlanetes,
               const std::array<Calque, 2>& plans, double camera);

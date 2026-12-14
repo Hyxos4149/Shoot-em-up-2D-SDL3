@@ -41,7 +41,7 @@ void Piste::changerMateriau() {
 }
 
 Contact Piste::avancer(Missile& p, double duree, const Disque* cible) const {
-    // Temps avant de toucher la balise (infini s'il n'y a pas de cible)
+    // Temps avant de toucher la planete (infini s'il n'y a pas de cible)
     const double prise = cible ? tempsCible(p, *cible) : infini;
     const double trajet = std::min(prise, duree);
 
@@ -49,7 +49,7 @@ Contact Piste::avancer(Missile& p, double duree, const Disque* cible) const {
     p.centre.x += p.vitesse.x * trajet;
     p.centre.y += p.vitesse.y * trajet;
 
-    if (trajet == prise) return Contact::Balise;
+    if (trajet == prise) return Contact::planete;
 
     // Le missile est sorti quand il est entièrement hors de l'écran
     const bool dehors = p.centre.x + p.rayon < 0 || p.centre.x - p.rayon > largeur

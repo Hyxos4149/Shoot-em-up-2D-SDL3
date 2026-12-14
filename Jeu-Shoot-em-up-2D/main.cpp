@@ -47,7 +47,7 @@ int main(int, char**) {
 
     SDL_Texture* imageMissile = chargerImage(rendu, "bullet.png");
     SDL_Texture* imageJoueur = chargerImage(rendu, "chara.png");
-    SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
+    SDL_Texture* imagePlanetes = chargerImage(rendu, "CelestialObjects.png");
 
     std::array<Calque, 2> plans{{
         { "twinkle_space_black.png", 0.25 },
@@ -86,7 +86,7 @@ int main(int, char**) {
             jeu.avancer(pas, dx, dy);
             reserve -= pas;
         }
-        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imageBalises, plans, camera)) {
+        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagePlanetes, plans, camera)) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
             break;
@@ -95,7 +95,7 @@ int main(int, char**) {
     }
     SDL_DestroyTexture(imageMissile);
     SDL_DestroyTexture(imageJoueur);
-    SDL_DestroyTexture(imageBalises);
+    SDL_DestroyTexture(imagePlanetes);
     for (Calque& plan : plans) SDL_DestroyTexture(plan.texture);
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
