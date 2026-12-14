@@ -47,7 +47,7 @@ int main(int, char**) {
 
     SDL_Texture* imageMissile = chargerImage(rendu, "bullet.png");
     SDL_Texture* imageJoueur = chargerImage(rendu, "chara.png");
-    SDL_Texture* imageBalises = chargerImage(rendu, "CelestialObjects.png");
+    SDL_Texture* imagePlanet = chargerImage(rendu, "CelestialObjects.png");
 
     std::array<Calque, 2> plans{{
         { "twinkle_space_black.png", 0.25 },
@@ -69,7 +69,7 @@ int main(int, char**) {
             switch (e.key.scancode) {
             case SDL_SCANCODE_ESCAPE: actif = false; break;
             case SDL_SCANCODE_SPACE: jeu.espace(); break;
-            case SDL_SCANCODE_R: jeu.rappeler(); break;
+            case SDL_SCANCODE_TAB: jeu.rappeler(); break;
             default: break;
             }
         }
@@ -79,14 +79,14 @@ int main(int, char**) {
         reserve += ecoule;
         precedent = maintenant;
         const bool* touches = SDL_GetKeyboardState(nullptr);
-        const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-        const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+        const int dx = touches[SDL_SCANCODE_D] - touches[SDL_SCANCODE_A];
+        const int dy = touches[SDL_SCANCODE_S] - touches[SDL_SCANCODE_W];
         camera += 200.0 * ecoule;          // défilement continu, indépendant du joueur
         while (reserve >= pas) {
             jeu.avancer(pas, dx, dy);
             reserve -= pas;
         }
-        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imageBalises, plans, camera)) {
+        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagePlanet, plans, camera)) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
             break;
@@ -95,7 +95,7 @@ int main(int, char**) {
     }
     SDL_DestroyTexture(imageMissile);
     SDL_DestroyTexture(imageJoueur);
-    SDL_DestroyTexture(imageBalises);
+    SDL_DestroyTexture(imagePlanet);
     for (Calque& plan : plans) SDL_DestroyTexture(plan.texture);
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
