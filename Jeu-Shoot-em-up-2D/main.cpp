@@ -69,6 +69,12 @@ int main(int, char**) {
         } };
     for (Calque& plan : plans) plan.texture = chargerImage(rendu, plan.fichier);
 
+	Resultat res;
+	res.VICTORY = chargerImage(rendu, "VICTORY.png");
+	res.LOSE = chargerImage(rendu, "LOSE.png");
+	res.iconeGG = chargerImage(rendu, "GG.png");
+	res.iconeFF = chargerImage(rendu, "FF.png");
+
     double camera = 0;
     constexpr double pas = 1.0 / 120.0;
     double reserve = 0;
@@ -140,7 +146,7 @@ int main(int, char**) {
             reserve = 0;
         }
 
-        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagesEnnemis, plans, camera, ui)) {
+        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagesEnnemis, plans, camera, ui, res)) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
             break;

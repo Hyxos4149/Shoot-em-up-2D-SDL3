@@ -68,7 +68,7 @@ namespace {
     bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
                   const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
                   const std::array<Calque, 2>& plans, double camera,
-                  const Interface& ui) {
+                  const Interface& ui, const Resultat& res) {
     // ===== MENU PRINCIPAL =====
     if (jeu.ecran == Ecran::Menu) return dessinerMenu(r, ui);
 

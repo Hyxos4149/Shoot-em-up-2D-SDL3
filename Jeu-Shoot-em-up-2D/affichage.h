@@ -21,6 +21,13 @@ struct Interface {
     SDL_Texture* boutonContinue = nullptr;  // bouton_continue.png
 };
 
+struct Resultat {
+	SDL_Texture* VICTORY = nullptr;        // VICTORY.png
+    SDL_Texture* iconeGG = nullptr;      // GG.png
+    SDL_Texture* LOSE = nullptr;      // LOSE.png
+    SDL_Texture* iconeFF= nullptr;  // FF.png
+};
+
 // Zones cliquables ("carrés invisibles") : x, y, largeur, hauteur
 inline constexpr SDL_FRect boutonPlay{ 152, 325, 147, 146 };  // sur le bouton play de menu.png
 inline constexpr SDL_FRect boutonPause{ 400, 10, 40, 40 };    // icône pause en haut à droite
@@ -31,4 +38,4 @@ bool dessiner(SDL_Renderer* rendu, const Jeu& jeu,
               SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
               const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
               const std::array<Calque, 2>& plans,
-              double camera, const Interface& ui);
+	          double camera, const Interface& ui, const Resultat& res);
