@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <cmath>
 
+bool jActif = true;
+
 void Jeu::jouer() {
     recommencer();
     ecran = Ecran::Jeu;
@@ -26,12 +28,12 @@ void Jeu::espace() {
 
     constexpr double decalage = 14;
     Missile gauche;
-    gauche.centre = { joueur.centre.x - decalage, joueur.centre.y };
+    gauche.centre = { joueur.disque.centre.x - decalage, joueur.disque.centre.y };
     gauche.vitesse = { 0, -360 };
     gauche.rayon = 25;
 
     Missile droite = gauche;
-    droite.centre.x = joueur.centre.x + decalage;
+    droite.centre.x = joueur.disque.centre.x + decalage;
 
     missiles.push_back(gauche);
     missiles.push_back(droite);
@@ -46,11 +48,18 @@ void Jeu::avancer(double secondes, int dx, int dy) {
     const double norme = std::hypot(dx, dy);
     if (norme > 0) {
         orientation = { dx / norme, dy / norme };
-        joueur.centre.x = std::clamp(joueur.centre.x + orientation.x * 190 * secondes,
-            joueur.rayon, largeurEcran - joueur.rayon);
-        joueur.centre.y = std::clamp(joueur.centre.y + orientation.y * 190 * secondes,
-            limiteHaut + joueur.rayon, limiteBas - joueur.rayon);
+        joueur.disque.centre.x = std::clamp(joueur.disque.centre.x + orientation.x * 190 * secondes,
+            joueur.disque.rayon, largeurEcran - joueur.disque.rayon);
+        joueur.disque.centre.y = std::clamp(joueur.disque.centre.y + orientation.y * 190 * secondes,
+            limiteHaut + joueur.disque.rayon, limiteBas - joueur.disque.rayon);
     }
+    for (Ennemi& e : ennemis) {
+        const double distJoueur = std::hypot(joueur.disque.centre.x - e.corps.centre.x, joueur.disque.centre.y - e.corps.centre.y);
+        if (distJoueur <= joueur.disque.rayon + e.corps.rayon) {
+            --joueur.pv;
+        }
+    }
+
 
     // --- Apparition des ennemis de la vague en cours ---
     const std::vector<Apparition>& apparitions = vagues[vagueCourante].apparitions;
@@ -68,9 +77,9 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         bool detruit = piste.avancer(missiles[i], secondes) == Contact::Sortie;
         for (Ennemi& e : ennemis) {
             if (detruit) break;
-            const double distance = std::hypot(missiles[i].centre.x - e.corps.centre.x,
+            const double distMissile = std::hypot(missiles[i].centre.x - e.corps.centre.x,
                 missiles[i].centre.y - e.corps.centre.y);
-            if (distance <= missiles[i].rayon + e.corps.rayon) {
+            if (distMissile <= missiles[i].rayon + e.corps.rayon) {
                 --e.pv;
                 detruit = true;
             }
@@ -95,6 +104,7 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         }
     }
 }
+
 
 void Jeu::recommencer() {
     std::vector<Vague> sauvegarde = std::move(vagues);  // garde les vagues chargées

@@ -13,7 +13,7 @@ struct Jeu {
     static constexpr double limiteHaut = 0;     // MODIF : le joueur peut monter jusqu'en haut
     static constexpr double limiteBas = 740;   // MODIF : ligne du HUD
 
-    Disque joueur{ { 225, 670 }, 18 };
+    Hero joueur{ {{ 225, 670 }, 18 }, 10};
     Point orientation{ 1, 0 };
     Piste piste{ 450, 800 };
     std::vector<Missile> missiles;
@@ -32,4 +32,5 @@ struct Jeu {
     void menu();       // retour au menu (partie abandonnée, pas de sauvegarde)
     void recommencer();
     void avancer(double secondes, int dx, int dy);
+    bool jActif;
 };

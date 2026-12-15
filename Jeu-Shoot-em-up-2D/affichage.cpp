@@ -84,11 +84,11 @@ namespace {
 
     // Joueur
     if (imageJoueur) {
-        const SDL_FRect dest = rectangleCentre(jeu.joueur.centre, jeu.joueur.rayon);
+        const SDL_FRect dest = rectangleCentre(jeu.joueur.disque.centre, jeu.joueur.disque.rayon);
         if (!SDL_RenderTexture(r, imageJoueur, nullptr, &dest)) return false;
     }
     else if (!SDL_SetRenderDrawColor(r, 120, 180, 255, 255)
-        || !disque(r, jeu.joueur.centre, static_cast<int>(jeu.joueur.rayon)))
+        || !disque(r, jeu.joueur.disque.centre, static_cast<int>(jeu.joueur.disque.rayon)))
         return false;
 
     // Ennemis : chaque type utilise sa propre planche
