@@ -2,8 +2,10 @@
 #include "piste.hpp"
 #include <string>
 #include <vector>
+#include <cstddef>
 
-enum class TypeEnnemi { Planete };
+enum class TypeEnnemi { Asteroide,  Planete, TrouNoir };
+constexpr std::size_t nombreTypes = 3;   // nombre de valeurs de TypeEnnemi
 constexpr double rayonEnnemies = 24;   // rayon d'une planète en pixels
 
 // Une ligne "ennemi" du fichier : quand et où il apparaît

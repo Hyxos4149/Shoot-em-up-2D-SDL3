@@ -7,7 +7,10 @@
 #include <array>
 #include <string>
 
-SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
+std::array<SDL_Texture*, nombreTypes> imagesEnnemis{};
+imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Asteroide)] = chargerImage(rendu, "asteroides.png");
+imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Planete)]   = chargerImage(rendu, "CelestialObjects.png");
+imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::TrouNoir)]  = chargerImage(rendu, "trou_noir.png");
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());

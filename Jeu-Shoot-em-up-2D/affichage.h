@@ -28,6 +28,6 @@ inline constexpr SDL_FRect boutonContinue{ 105, 330, 240, 80 };
 inline constexpr SDL_FRect boutonRetourMenu{ 105, 430, 240, 80 };
 
 bool dessiner(SDL_Renderer* rendu, const Jeu& jeu,
-    SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
-    SDL_Texture* imagePlanetes, const std::array<Calque, 2>& plans,
-    double camera, const Interface& ui);
+              SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
+              SDL_Texture* imagePlanetes, const std::array<Calque, 2>& plans,
+              double camera, const Interface& ui);

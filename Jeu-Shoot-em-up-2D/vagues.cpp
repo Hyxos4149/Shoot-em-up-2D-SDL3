@@ -25,18 +25,38 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
         std::string mot;
         if (!(flux >> mot)) continue;          // ligne vide
 
-        if (mot != "planete") {
+        if (mot != "planete" && mot != "asteroide" && mot != "trounoir") {
             erreur = lieu + "mot inconnu \"" + mot + "\"";
             return false;
+        }else if (mot == "planete") {
+            Apparition a{};
+            a.type = TypeEnnemi::Planete;
+            a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
+            if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
+                erreur = lieu + "planete attend : delai x y pv sprite vitesseY";
+                return false;
+            }
+            vague.apparitions.push_back(a);
+        }else if (mot == "asteroide") {
+            Apparition a{};
+            a.type = TypeEnnemi::Asteroide;
+            a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
+            if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
+                erreur = lieu + "asteroide attend : delai x y pv sprite vitesseY";
+                return false;
+            }
+            vague.apparitions.push_back(a);
+        }else if (mot == "trounoie") {
+            Apparition a{};
+            a.type = TypeEnnemi::TrouNoir;
+            a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
+            if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
+                erreur = lieu + "trounoir attend : delai x y pv sprite";
+                return false;
+            }
+            vague.apparitions.push_back(a);
         }
-        Apparition a{};
-        a.type = TypeEnnemi::Planete;
-        a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
-        if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
-            erreur = lieu + "planete attend : delai x y pv sprite";
-            return false;
-        }
-        vague.apparitions.push_back(a);
+
     }
 
     if (vague.apparitions.empty()) {

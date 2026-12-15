@@ -62,9 +62,10 @@ namespace {
 
 } // namespace
 
-bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
-    SDL_Texture* imagePlanet, const std::array<Calque, 2>& plans, double camera,
-    const Interface& ui) {
+    bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
+                  const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
+                  const std::array<Calque, 2>& plans, double camera,
+                  const Interface& ui) {
     // ===== MENU PRINCIPAL =====
     if (jeu.ecran == Ecran::Menu) return dessinerMenu(r, ui);
 
@@ -87,15 +88,19 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
         || !disque(r, jeu.joueur.centre, static_cast<int>(jeu.joueur.rayon)))
         return false;
 
-    // Ennemis
+    // Ennemis : chaque type utilise sa propre planche
     for (const Ennemi& e : jeu.ennemis) {
-        if (imagePlanet) {
-            const SDL_FRect source{ 64.0f * e.sprite, 0, 64, 64 };
+        SDL_Texture* planche = imagesEnnemis[static_cast<std::size_t>(e.type)];
+        if (planche) {
+            // Une planche est une bande de cases carrées : le côté d'une case = la hauteur de l'image
+            float largeurPlanche = 0, cote = 0;
+            if (!SDL_GetTextureSize(planche, &largeurPlanche, &cote)) return false;
+            const SDL_FRect source{ cote * static_cast<float>(e.sprite), 0, cote, cote };
             const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
-            if (!SDL_RenderTexture(r, imagePlanet, &source, &destination)) return false;
+            if (!SDL_RenderTexture(r, planche, &source, &destination)) return false;
         }
         else if (!SDL_SetRenderDrawColor(r, 220, 70, 70, 255)
-            || !disque(r, e.corps.centre, static_cast<int>(e.corps.rayon)))
+                 || !disque(r, e.corps.centre, static_cast<int>(e.corps.rayon)))
             return false;
     }
 
