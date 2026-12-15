@@ -6,6 +6,9 @@
 
 namespace {
 
+    // Côté (en pixels) d'une case de sprite pour chaque type d'ennemi.
+    // Même ordre que l'enum TypeEnnemi : Asteroide, Planete, TrouNoir
+    constexpr std::array<float, nombreTypes> coteCase{ 64.0f, 64.0f, 64.0f };
     SDL_FRect rectangleCentre(Point centre, double rayon) {
         return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
                  static_cast<float>(3 * rayon), static_cast<float>(3 * rayon) };
@@ -90,12 +93,17 @@ namespace {
 
     // Ennemis : chaque type utilise sa propre planche
     for (const Ennemi& e : jeu.ennemis) {
-        SDL_Texture* planche = imagesEnnemis[static_cast<std::size_t>(e.type)];
+        const std::size_t type = static_cast<std::size_t>(e.type);
+        SDL_Texture* planche = imagesEnnemis[type];
         if (planche) {
-            // Une planche est une bande de cases carrées : le côté d'une case = la hauteur de l'image
-            float largeurPlanche = 0, cote = 0;
-            if (!SDL_GetTextureSize(planche, &largeurPlanche, &cote)) return false;
-            const SDL_FRect source{ cote * static_cast<float>(e.sprite), 0, cote, cote };
+            const float cote = coteCase[type];
+            float largeurPlanche = 0, hauteurPlanche = 0;
+            if (!SDL_GetTextureSize(planche, &largeurPlanche, &hauteurPlanche)) return false;
+            // Les cases sont numérotées de gauche à droite, ligne par ligne
+            const int colonnes = std::max(1, static_cast<int>(largeurPlanche / cote));
+            const SDL_FRect source{ cote * static_cast<float>(e.sprite % colonnes),
+                                   cote * static_cast<float>(e.sprite / colonnes),
+                                   cote, cote };
             const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
             if (!SDL_RenderTexture(r, planche, &source, &destination)) return false;
         }

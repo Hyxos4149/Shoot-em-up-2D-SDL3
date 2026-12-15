@@ -7,10 +7,7 @@
 #include <array>
 #include <string>
 
-std::array<SDL_Texture*, nombreTypes> imagesEnnemis{};
-imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Asteroide)] = chargerImage(rendu, "asteroides.png");
-imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Planete)]   = chargerImage(rendu, "CelestialObjects.png");
-imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::TrouNoir)]  = chargerImage(rendu, "trou_noir.png");
+SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom) {
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
@@ -53,7 +50,12 @@ int main(int, char**) {
 
     SDL_Texture* imageMissile = chargerImage(rendu, "bullet.png");
     SDL_Texture* imageJoueur = chargerImage(rendu, "chara.png");
-    SDL_Texture* imagePlanetes = chargerImage(rendu, "CelestialObjects.png");
+
+    // Une planche par type d'ennemi (remplace les noms de fichiers par les tiens)
+    std::array<SDL_Texture*, nombreTypes> imagesEnnemis{};
+    imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Asteroide)] = chargerImage(rendu, "asteroides.png");
+    imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::Planete)]   = chargerImage(rendu, "CelestialObjects.png");
+    imagesEnnemis[static_cast<std::size_t>(TypeEnnemi::TrouNoir)]  = chargerImage(rendu, "trou_noir.png");
 
     Interface ui;
     ui.fondMenu = chargerImage(rendu, "menu.png");
@@ -64,7 +66,7 @@ int main(int, char**) {
     std::array<Calque, 2> plans{ {
         { "twinkle_space_black.png", 0.25 },
         { "parallaxe_galaxie.png",   0.60 },
-    } };
+        } };
     for (Calque& plan : plans) plan.texture = chargerImage(rendu, plan.fichier);
 
     double camera = 0;
@@ -138,7 +140,7 @@ int main(int, char**) {
             reserve = 0;
         }
 
-        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagePlanetes, plans, camera, ui)) {
+        if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagesEnnemis, plans, camera, ui)) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
             break;
@@ -148,7 +150,7 @@ int main(int, char**) {
 
     SDL_DestroyTexture(imageMissile);
     SDL_DestroyTexture(imageJoueur);
-    SDL_DestroyTexture(imagePlanetes);
+    for (SDL_Texture* planche : imagesEnnemis) SDL_DestroyTexture(planche);
     SDL_DestroyTexture(ui.fondMenu);
     SDL_DestroyTexture(ui.iconePause);
     SDL_DestroyTexture(ui.boutonMenu);
