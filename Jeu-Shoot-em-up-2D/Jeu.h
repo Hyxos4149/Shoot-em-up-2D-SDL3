@@ -24,6 +24,7 @@ struct Jeu {
     double tempsVague = 0;
     Phase phase = Phase::Pret;
     Ecran ecran = Ecran::Menu;     // on démarre sur le menu
+    bool joueurTouche = false;     // vrai tant que le joueur est en contact avec un ennemi
 
     void espace();
     void jouer();      // Menu -> nouvelle partie
@@ -32,5 +33,4 @@ struct Jeu {
     void menu();       // retour au menu (partie abandonnée, pas de sauvegarde)
     void recommencer();
     void avancer(double secondes, int dx, int dy);
-    bool jActif;
 };

@@ -2,8 +2,6 @@
 #include <algorithm>
 #include <cmath>
 
-bool jActif = true;
-
 void Jeu::jouer() {
     recommencer();
     ecran = Ecran::Jeu;
@@ -54,10 +52,18 @@ void Jeu::avancer(double secondes, int dx, int dy) {
             limiteHaut + joueur.disque.rayon, limiteBas - joueur.disque.rayon);
     }
     for (Ennemi& e : ennemis) {
-        const double distJoueur = std::hypot(joueur.disque.centre.x - e.corps.centre.x, joueur.disque.centre.y - e.corps.centre.y);
-        if (distJoueur <= joueur.disque.rayon + e.corps.rayon) {
-            --joueur.pv;
+        // --- Contact avec un ennemi : un seul coup par contact ---
+        bool enContact = false;
+        for (const Ennemi& e : ennemis) {
+            const double distJoueur = std::hypot(joueur.disque.centre.x - e.corps.centre.x,
+                                                 joueur.disque.centre.y - e.corps.centre.y);
+            if (distJoueur < joueur.disque.rayon + e.corps.rayon) {
+                enContact = true;
+                break;                   // un seul ennemi suffit à savoir qu'on est touché
+            }
         }
+        if (enContact && !joueurTouche) --joueur.pv;   // le coup n'est donné qu'à l'entrée
+        joueurTouche = enContact;                      // on mémorise l'état pour l'image suivante
     }
 
 
@@ -104,7 +110,6 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         }
     }
 }
-
 
 void Jeu::recommencer() {
     std::vector<Vague> sauvegarde = std::move(vagues);  // garde les vagues chargées
