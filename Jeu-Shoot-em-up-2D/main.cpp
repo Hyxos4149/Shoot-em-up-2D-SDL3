@@ -85,7 +85,7 @@ int main(int, char**) {
     while (actif) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_EVENT_QUIT || jeu.joueur.pv <= 0) {
+            if (e.type == SDL_EVENT_QUIT) {
                 actif = false;
             }
             else if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT) {

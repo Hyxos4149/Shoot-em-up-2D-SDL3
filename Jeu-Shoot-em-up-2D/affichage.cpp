@@ -63,6 +63,34 @@ namespace {
             && SDL_RenderPresent(r);
     }
 
+    bool dessinerFin(SDL_Renderer* r, SDL_Texture* fond, SDL_Texture* bandeau,
+        const char* ligne1, const char* ligne2, const char* ligne3) {
+        if (!SDL_SetRenderDrawColor(r, 5, 5, 25, 255) || !SDL_RenderClear(r)) return false;
+        if (fond) {
+            const SDL_FRect plein{ 0, 0, laargeur, haauteur };
+            if (!SDL_RenderTexture(r, fond, nullptr, &plein)) return false;
+        }
+        if (bandeau) {
+            const SDL_FRect haut{ 0, 60, laargeur, laargeur / 3.0f };
+            if (!SDL_RenderTexture(r, bandeau, nullptr, &haut)) return false;
+        }
+
+        // Rectangles noirs derrière les textes (transparence activée)
+        if (!SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND)) return false;
+        if (!SDL_SetRenderDrawColor(r, 0, 0, 0, 210)) return false;
+        const SDL_FRect blocMessage{ 20, 285, laargeur - 40, 80 };
+        const SDL_FRect blocRelance{ 20, 585, laargeur - 40, 80 };
+        if (!SDL_RenderFillRect(r, &blocMessage)) return false;
+        if (!SDL_RenderFillRect(r, &blocRelance)) return false;
+
+        return SDL_SetRenderDrawColor(r, 255, 255, 255, 255)
+            && texteCentre(r, 300, ligne1)
+            && texteCentre(r, 330, ligne2)
+            && texteCentre(r, 600, "Voulez-vous recommencer ?")
+            && texteCentre(r, 630, ligne3)
+            && SDL_RenderPresent(r);
+    }
+
 } // namespace
 
     bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
@@ -71,6 +99,17 @@ namespace {
                   const Interface& ui, const Resultat& res) {
     // ===== MENU PRINCIPAL =====
     if (jeu.ecran == Ecran::Menu) return dessinerMenu(r, ui);
+
+    if (jeu.ecran == Ecran::Jeu && jeu.phase == Phase::Defaite)
+        return dessinerFin(r, res.LOSE, res.iconeFF,
+            "C'est dommage, vous avez rate la mission,",
+            "votre vaisseau a explose.",
+            "Appuyez sur Espace pour recommencer");
+    if (jeu.ecran == Ecran::Jeu && jeu.phase == Phase::Victoire)
+        return dessinerFin(r, res.VICTORY, res.iconeGG,
+            "Bien joue, vous avez reussi",
+            "la mission !",
+            "Appuyez sur Espace pour recommencer");
 
     // ===== JEU (et jeu figé derrière la pause) =====
     const bool victoire = jeu.phase == Phase::Victoire;

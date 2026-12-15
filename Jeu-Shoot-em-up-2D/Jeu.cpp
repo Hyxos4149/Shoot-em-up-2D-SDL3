@@ -22,8 +22,7 @@ void Jeu::menu() {
 
 void Jeu::espace() {
     if (ecran != Ecran::Jeu) return;
-    if (phase == Phase::Victoire) { recommencer(); return; }
-
+    if (phase == Phase::Victoire || phase == Phase::Defaite) { recommencer(); return; }
     constexpr double decalage = 14;
     Missile gauche;
     gauche.centre = { joueur.disque.centre.x - decalage, joueur.disque.centre.y };
@@ -40,7 +39,7 @@ void Jeu::espace() {
 
 void Jeu::avancer(double secondes, int dx, int dy) {
     if (ecran != Ecran::Jeu) return;   // menu ou pause : rien ne bouge
-    if (phase == Phase::Victoire || vagueCourante >= vagues.size()) return;
+    if (phase == Phase::Victoire || phase == Phase::Defaite || vagueCourante >= vagues.size()) return;
 
     // --- Joueur (MODIF : déplacement sur tout l'écran, au-dessus du HUD) ---
     const double norme = std::hypot(dx, dy);
@@ -64,6 +63,7 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         }
         if (enContact && !joueurTouche) --joueur.pv;   // le coup n'est donné qu'à l'entrée
         joueurTouche = enContact;                      // on mémorise l'état pour l'image suivante
+        if (joueur.pv <= 0) { missiles.clear(); phase = Phase::Defaite; return; }
     }
 
 

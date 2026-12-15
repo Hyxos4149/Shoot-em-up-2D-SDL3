@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <vector>
 
-enum class Phase { Pret, EnVol, Victoire };
+enum class Phase { Pret, EnVol, Victoire, Defaite }; 
 enum class Ecran { Menu, Jeu, Pause };
 
 struct Jeu {
