@@ -20,6 +20,8 @@ void Jeu::menu() {
     ecran = Ecran::Menu;
 }
 
+// ajouter png du boss et intégrer les 2 phases
+
 void Jeu::espace() {
     if (ecran != Ecran::Jeu) return;
     if (phase == Phase::Victoire || phase == Phase::Defaite) { recommencer(); return; }

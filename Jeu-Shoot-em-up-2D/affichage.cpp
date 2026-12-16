@@ -7,8 +7,8 @@
 namespace {
 
     // Côté (en pixels) d'une case de sprite pour chaque type d'ennemi.
-    // Même ordre que l'enum TypeEnnemi : Asteroide, Planete, TrouNoir
-    constexpr std::array<float, nombreTypes> coteCase{ 64.0f, 64.0f, 64.0f };
+    // Même ordre que l'enum TypeEnnemi : Asteroide, Planete, Etoile, TrouNoir
+    constexpr std::array<float, nombreTypes> coteCase{ 64.0f, 64.0f, 64.0f, 488.0f };
     SDL_FRect rectangleCentre(Point centre, double rayon) {
         return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
                  static_cast<float>(3 * rayon), static_cast<float>(3 * rayon) };

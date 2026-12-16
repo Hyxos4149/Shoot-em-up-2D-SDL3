@@ -4,8 +4,8 @@
 #include <vector>
 #include <cstddef>
 
-enum class TypeEnnemi { Asteroide,  Planete, TrouNoir };
-constexpr std::size_t nombreTypes = 3;   // nombre de valeurs de TypeEnnemi
+enum class TypeEnnemi { Asteroide,  Planete, Etoile,  TrouNoir };
+constexpr std::size_t nombreTypes = 4;   // nombre de valeurs de TypeEnnemi
 constexpr double rayonEnnemies = 24;   // rayon d'une planète en pixels
 
 // Une ligne "ennemi" du fichier : quand et où il apparaît
