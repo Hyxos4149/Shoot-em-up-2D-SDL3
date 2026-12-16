@@ -25,7 +25,7 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
         std::string mot;
         if (!(flux >> mot)) continue;          // ligne vide
 
-        if (mot != "planete" && mot != "asteroide" && mot != "trounoir") {
+        if (mot != "planete" && mot != "asteroide" && mot != "trounoir" && mot != "etoile") {
             erreur = lieu + "mot inconnu \"" + mot + "\"";
             return false;
         }else if (mot == "planete") {
@@ -43,6 +43,15 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
             a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
             if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
                 erreur = lieu + "asteroide attend : delai x y pv sprite vitesseY";
+                return false;
+            }
+            vague.apparitions.push_back(a);
+        }else if (mot == "etoile") {
+            Apparition a{};
+            a.type = TypeEnnemi::Etoile;
+            a.vitesseY = 0;                      // les planètes ne bougent pas pour l'instant
+            if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
+                erreur = lieu + "etoile attend : delai x y pv sprite vitesseY";
                 return false;
             }
             vague.apparitions.push_back(a);
