@@ -57,7 +57,7 @@ void Jeu::avancer(double secondes, int dx, int dy) {
     tempsVague += secondes;
     while (prochaine < apparitions.size() && apparitions[prochaine].delai <= tempsVague) {
         const Apparition& a = apparitions[prochaine++];
-        ennemis.emplace_back(a.position, rayonEnnemies, a.vitesseY, a.pv, a.type, a.sprite);
+        ennemis.emplace_back(a.position, a.vitesseY, a.pv, a.type, a.sprite);
     }
 
     // --- Descente des ennemis ---

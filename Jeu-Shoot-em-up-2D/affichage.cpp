@@ -5,6 +5,24 @@
 
 namespace {
 
+// Rectangle centré sur le corps qui préserve le ratio largeur/hauteur du sprite
+SDL_FRect rectangleProportionnel(Point centre, double rayon, float largeurSource, float hauteurSource) {
+    const float base = static_cast<float>(3.0 * rayon);
+    const float ratio = (hauteurSource > 0.0f) ? (largeurSource / hauteurSource) : 1.0f;
+    float w = base;
+    float h = base;
+    if (ratio >= 1.0f) {
+        w = base * ratio;
+    } else {
+        h = base / ratio;
+    }
+    return {
+        static_cast<float>(centre.x) - w / 2.0f,
+        static_cast<float>(centre.y) - h / 2.0f,
+        w, h
+    };
+}
+
 SDL_FRect rectangleCentre(Point centre, double rayon) {
     return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
             static_cast<float>(3 * rayon), static_cast<float>(3 * rayon) };
@@ -123,16 +141,32 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
         const std::size_t type = static_cast<std::size_t>(e.type);
         SDL_Texture* planche = imagesEnnemis[type];
         if (planche) {
-            const float cote = e.coteSprite();
             float largeurPlanche = 0, hauteurPlanche = 0;
             if (!SDL_GetTextureSize(planche, &largeurPlanche, &hauteurPlanche)) return false;
-            const int colonnes = std::max(1, static_cast<int>(largeurPlanche / cote));
-            const SDL_FRect source{
-                cote * static_cast<float>(e.sprite % colonnes),
-                cote * static_cast<float>(e.sprite / colonnes),
-                cote, cote
-            };
-            const SDL_FRect destination = rectangleCentre(e.corps.centre, e.corps.rayon);
+
+            // --- Début du bloc mis à jour ---
+            const ConfigEnnemi& cfg = e.config();
+            const float largCase = cfg.largeurCase;
+            const bool uneSeuleLigne = cfg.hauteurCase <= 0.0f;
+            const float hautCase = uneSeuleLigne ? hauteurPlanche : cfg.hauteurCase;
+
+            SDL_FRect source{};
+            if (uneSeuleLigne) {
+                source = { largCase * static_cast<float>(e.sprite), 0.0f, largCase, hautCase };
+            }
+            else {
+                const int colonnes = std::max(1, static_cast<int>(largeurPlanche / largCase));
+                source = {
+                    largCase * static_cast<float>(e.sprite % colonnes),
+                    hautCase * static_cast<float>(e.sprite / colonnes),
+                    largCase, hautCase
+                };
+            }
+            // --- Fin du bloc mis à jour ---
+
+            const SDL_FRect destination = rectangleProportionnel(
+                e.corps.centre, e.corps.rayon, largCase, hautCase
+                );
             if (!SDL_RenderTexture(r, planche, &source, &destination)) return false;
         }
         else if (!SDL_SetRenderDrawColor(r, 220, 70, 70, 255)
