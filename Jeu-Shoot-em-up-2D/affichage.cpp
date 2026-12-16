@@ -24,7 +24,7 @@ SDL_FRect rectangleProportionnel(Point centre, double rayon, float largeurSource
 }
 
 SDL_FRect rectangleCentre(Point centre, double rayon) {
-    return { static_cast<float>(centre.x - rayon), static_cast<float>(centre.y - rayon),
+    return { static_cast<float>(centre.x - 1.5f * rayon), static_cast<float>(centre.y - 1.5f * rayon),
             static_cast<float>(3 * rayon), static_cast<float>(3 * rayon) };
 }
 
