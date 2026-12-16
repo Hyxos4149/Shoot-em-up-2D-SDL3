@@ -19,7 +19,7 @@ void Hero::deplacer(double secondes, int dx, int dy,
 }
 
 void Hero::tirer(std::vector<Missile>& missiles) const {
-    constexpr double decalage = 14.0;
+    constexpr double decalage = 22.0;
     constexpr Point vitesseMissile{ 0, -360 };
     constexpr double rayonMissile = 25.0;
 
