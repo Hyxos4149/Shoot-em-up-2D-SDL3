@@ -6,9 +6,9 @@
 // Une ligne d'un fichier de vague : quand et où un ennemi apparaît
 struct Apparition {
     TypeEnnemi type;
-    double delai;     // secondes après le début de la vague
+    double delai;       // secondes après le début de la vague
     Point position;
-    double vitesseY;  // vitesse de descente en px/s
+    double parametre;   // CHANGÉ (était vitesseY) : sens selon le type d'ennemi
     int pv;
     int sprite;
 };

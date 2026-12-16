@@ -57,7 +57,7 @@ void Jeu::avancer(double secondes, int dx, int dy) {
     tempsVague += secondes;
     while (prochaine < apparitions.size() && apparitions[prochaine].delai <= tempsVague) {
         const Apparition& a = apparitions[prochaine++];
-        ennemis.emplace_back(a.position, a.vitesseY, a.pv, a.type, a.sprite);
+        ennemis.emplace_back(a.position, a.parametre, a.pv, a.type, a.sprite);
     }
 
     // --- Descente des ennemis ---
@@ -82,10 +82,15 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         else ++i;
     }
 
+    // --- Score : 1 point par ennemi tué par le joueur (pas ceux sortis par le bas) ---
+    for (const Enemy& e : ennemis) {                                  // CHANGÉ
+        if (e.estMort()) ++score;                                     // CHANGÉ
+    }                                                                 // CHANGÉ
+
     // --- Suppression des ennemis morts ou sortis par le bas ---
     ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), [](const Enemy& e) {
-                      return e.estMort() || e.estSortiBas(hauteurEcran);
-                  }), ennemis.end());
+        return e.estMort() || e.estSortiBas(hauteurEcran);
+        }), ennemis.end());
 
     // --- Vague terminée ---
     if (prochaine >= apparitions.size() && ennemis.empty()) {
@@ -100,9 +105,12 @@ void Jeu::avancer(double secondes, int dx, int dy) {
 }
 
 void Jeu::recommencer() {
+    const bool etaitDefaite = (phase == Phase::Defaite);              // CHANGÉ
+    const int scoreConserve = etaitDefaite ? 0 : score;               // CHANGÉ
     std::vector<Vague> sauvegarde = std::move(vagues);
     const Ecran ecranActuel = ecran;
     *this = Jeu{};
     vagues = std::move(sauvegarde);
     ecran = ecranActuel;
+    score = scoreConserve;                                            // CHANGÉ
 }

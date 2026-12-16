@@ -9,8 +9,8 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
         erreur = "Impossible d'ouvrir " + chemin;
         return false;
     }
-    vague.apparitions.clear();
 
+    vague.apparitions.clear();
     std::string ligne;
     int numero = 0;
     while (std::getline(fichier, ligne)) {
@@ -22,10 +22,10 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
 
         std::istringstream flux(ligne);
         std::string mot;
-        if (!(flux >> mot)) continue; // ligne vide
+        if (!(flux >> mot)) continue;   // ligne vide
 
         Apparition a{};
-        if (mot == "planete")        a.type = TypeEnnemi::Planete;
+        if (mot == "planete")   a.type = TypeEnnemi::Planete;
         else if (mot == "asteroide") a.type = TypeEnnemi::Asteroide;
         else if (mot == "etoile")    a.type = TypeEnnemi::Etoile;
         else if (mot == "trounoir")  a.type = TypeEnnemi::TrouNoir;
@@ -34,8 +34,8 @@ bool chargerVague(const std::string& chemin, Vague& vague, std::string& erreur) 
             return false;
         }
 
-        if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.vitesseY)) {
-            erreur = lieu + mot + " attend : delai x y pv sprite vitesseY";
+        if (!(flux >> a.delai >> a.position.x >> a.position.y >> a.pv >> a.sprite >> a.parametre)) {   // CHANGÉ
+            erreur = lieu + mot + " attend : delai x y pv sprite parametre";                              // CHANGÉ
             return false;
         }
         vague.apparitions.push_back(a);
@@ -58,6 +58,7 @@ bool chargerVagues(const std::string& dossier, std::vector<Vague>& vagues, std::
         if (!chargerVague(chemin, vague, erreur)) return false;
         vagues.push_back(std::move(vague));
     }
+
     if (vagues.empty()) {
         erreur = "Aucun fichier vague1.txt dans " + dossier;
         return false;

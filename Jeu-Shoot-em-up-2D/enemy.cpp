@@ -2,7 +2,21 @@
 #include <algorithm>
 
 void Enemy::avancer(double secondes) {
-    corps.centre.y += vitesseY * secondes;
+    // CHANGÉ : comportement différencié selon le type
+    switch (type) {
+    case TypeEnnemi::Asteroide:
+        corps.centre.y += parametre * secondes;   // parametre = vitesse de descente (px/s)
+        break;
+    case TypeEnnemi::Planete:
+        corps.centre.y += parametre * secondes;   // comportement actuel conservé
+        break;
+    case TypeEnnemi::Etoile:
+        corps.centre.y += parametre * secondes;   // comportement actuel conservé
+        break;
+    case TypeEnnemi::TrouNoir:
+        corps.centre.y += parametre * secondes;   // comportement actuel conservé
+        break;
+    }
 }
 
 void Enemy::subirDegats(int degats) {

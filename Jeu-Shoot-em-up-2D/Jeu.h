@@ -26,6 +26,8 @@ struct Jeu {
     Phase phase = Phase::Pret;
     Ecran ecran = Ecran::Menu;
 
+    int score = 0;
+
     void espace();
     void jouer();
     void pause();
