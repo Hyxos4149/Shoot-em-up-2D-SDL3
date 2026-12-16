@@ -17,7 +17,6 @@
 				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/entity.cpp",
 				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/hero.cpp",
 				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/main.cpp",
-				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/piste.cpp",
 				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/vagues.cpp"
 			],
 			"recurse" : true
@@ -37,13 +36,7 @@
 		},
 		{
 			"expression" : "/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/*.hpp",
-			"paths" : 
-			[
-				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/affichage.hpp",
-				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/jeu.hpp",
-				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/materiau.hpp",
-				"/home/cyrilrada/Documents/GitHub/Shoot-em-up-2D-SDL3/Jeu-Shoot-em-up-2D/piste.hpp"
-			],
+			"paths" : [],
 			"recurse" : true
 		}
 	],

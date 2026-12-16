@@ -163,6 +163,10 @@ int main(int, char**) {
     SDL_DestroyTexture(ui.boutonMenu);
     SDL_DestroyTexture(ui.boutonContinue);
     for (Calque& plan : plans) SDL_DestroyTexture(plan.texture);
+    SDL_DestroyTexture(res.VICTORY);
+    SDL_DestroyTexture(res.LOSE);
+    SDL_DestroyTexture(res.iconeGG);
+    SDL_DestroyTexture(res.iconeFF);
     SDL_DestroyRenderer(rendu);
     SDL_DestroyWindow(fenetre);
     SDL_Quit();
