@@ -2,10 +2,16 @@
 #include <algorithm>
 #include <cmath>
 
+void Hero::mettreAJour(double secondes) {
+    tempsInvulnerable = std::max(0.0, tempsInvulnerable - secondes);
+    tempsFlashDegats = std::max(0.0, tempsFlashDegats - secondes);
+    cooldownTir = std::max(0.0, cooldownTir - secondes);
+}
+
 void Hero::deplacer(double secondes, int dx, int dy,
                     double largeurEcran, double limiteHaut, double limiteBas) {
     const double norme = std::hypot(dx, dy);
-    if (norme <= 0) return;
+    if (norme <= 0.0) return;
 
     orientation = { dx / norme, dy / norme };
     corps.centre.x = std::clamp(
@@ -18,22 +24,39 @@ void Hero::deplacer(double secondes, int dx, int dy,
         );
 }
 
-void Hero::tirer(std::vector<Missile>& missiles) const {
-    constexpr double decalage = 22.0;
-    constexpr Point vitesseMissile{ 0, -360 };
-    constexpr double rayonMissile = 25.0;
+bool Hero::tirer(std::vector<Missile>& missiles) {
+    if (cooldownTir > 0.0) return false;
+
+    constexpr double decalage = 18.0; // ajuster si besoin selon les canons de chara.png
+    constexpr Point vitesseMissile{ 0, -440 };
+    constexpr double rayonHitboxMissile = 8.0;
 
     missiles.emplace_back(
-        Point{ corps.centre.x - decalage, corps.centre.y }, vitesseMissile, rayonMissile
+        Point{ corps.centre.x - decalage, corps.centre.y - 10.0 },
+        vitesseMissile, rayonHitboxMissile
         );
     missiles.emplace_back(
-        Point{ corps.centre.x + decalage, corps.centre.y }, vitesseMissile, rayonMissile
+        Point{ corps.centre.x + decalage, corps.centre.y - 10.0 },
+        vitesseMissile, rayonHitboxMissile
         );
+
+    cooldownTir = delaiTir;
+    return true;
 }
 
-void Hero::mettreAJourContact(bool toucheMaintenant) {
-    if (toucheMaintenant && !enContact) {
-        --pv; // un seul dégât à l'entrée en contact
+bool Hero::subirDegats(int degats) {
+    if (tempsInvulnerable > 0.0 || pv <= 0) return false;
+    pv = std::max(0, pv - degats);
+    tempsInvulnerable = 1.2;
+    tempsFlashDegats = 0.25;
+    return true;
+}
+
+bool Hero::mettreAJourContact(bool toucheMaintenant) {
+    bool degatRecu = false;
+    if (toucheMaintenant) {
+        degatRecu = subirDegats(1);
     }
     enContact = toucheMaintenant;
+    return degatRecu;
 }

@@ -3,14 +3,13 @@
 #include <string>
 #include <vector>
 
-// Une ligne d'un fichier de vague : quand et où un ennemi apparaît
+// Format : enemyType <spawnDelay> <x> <y> <pv> <sprite>
 struct Apparition {
-    TypeEnnemi type;
-    double delai;       // secondes après le début de la vague
-    Point position;
-    double parametre;   // CHANGÉ (était vitesseY) : sens selon le type d'ennemi
-    int pv;
-    int sprite;
+    TypeEnnemi type = TypeEnnemi::Asteroide;
+    double delai = 0.0; // secondes après le début de la vague
+    Point position{};   // coordonnées d'apparition (x, y) en pixels
+    int pv = 1;
+    int sprite = 0;
 };
 
 struct Vague {

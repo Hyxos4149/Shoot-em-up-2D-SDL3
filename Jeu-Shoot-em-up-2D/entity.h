@@ -25,10 +25,12 @@ public:
 class Missile : public Entity {
 public:
     Point vitesse{ 0, 0 };
+    int sprite = 0;       // 0, 1, 2 (normaux, à l'envers) ou 3 (rare, à l'endroit)
+    bool estBoss = false;
 
     Missile() = default;
-    Missile(Point centre, Point vitesse, double rayon)
-        : Entity(centre, rayon), vitesse(vitesse) {}
+    Missile(Point centre, Point vitesse, double rayon, int sprite = 0, bool estBoss = false)
+        : Entity(centre, rayon), vitesse(vitesse), sprite(sprite), estBoss(estBoss) {}
 
     void avancer(double secondes);
 };

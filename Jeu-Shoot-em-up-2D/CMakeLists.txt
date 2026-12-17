@@ -29,3 +29,7 @@ add_custom_target(copie_assets ALL
     "${CMAKE_CURRENT_BINARY_DIR}/assets"
 )
 add_dependencies(${PROJECT_NAME} copie_assets)
+
+if(WIN32)
+    target_link_libraries(${PROJECT_NAME} PRIVATE winmm)
+endif()

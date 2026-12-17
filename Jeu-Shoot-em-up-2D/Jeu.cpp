@@ -1,18 +1,23 @@
 #include "Jeu.h"
 #include <algorithm>
-#include <utility>
 
 void Jeu::jouer() {
+    if (!erreurChargement.empty() || vagues.empty()) return;
+    afficherCommandes = false;
     recommencer();
     ecran = Ecran::Jeu;
 }
 
 void Jeu::pause() {
-    if (ecran == Ecran::Jeu) ecran = Ecran::Pause;
+    if (ecran == Ecran::Jeu && !estEnFinDePartie()) {
+        ecran = Ecran::Pause;
+    }
 }
 
 void Jeu::reprendre() {
-    if (ecran == Ecran::Pause) ecran = Ecran::Jeu;
+    if (ecran == Ecran::Pause) {
+        ecran = Ecran::Jeu;
+    }
 }
 
 void Jeu::menu() {
@@ -20,22 +25,51 @@ void Jeu::menu() {
     ecran = Ecran::Menu;
 }
 
+void Jeu::recommencer() {
+    joueur = Hero{};
+    missiles.clear();
+    missilesEnnemis.clear();
+    ennemis.clear();
+    vagueCourante = 0;
+    prochaine = 0;
+    tempsVague = 0.0;
+    phase = Phase::Pret;
+    score = 0;
+    audio = EvenementsAudio{};
+}
+
+void Jeu::tirer() {
+    if (ecran != Ecran::Jeu || estEnFinDePartie()) return;
+    if (joueur.tirer(missiles)) {
+        audio.tir = true;
+        phase = Phase::EnVol;
+    }
+}
+
 void Jeu::espace() {
     if (ecran != Ecran::Jeu) return;
-    if (phase == Phase::Victoire || phase == Phase::Defaite) {
+    if (estEnFinDePartie()) {
         recommencer();
         return;
     }
-    joueur.tirer(missiles);
-    phase = Phase::EnVol;
+    tirer();
 }
 
-void Jeu::avancer(double secondes, int dx, int dy) {
+const Enemy* Jeu::bossActif() const {
+    for (const Enemy& e : ennemis) {
+        if (e.type == TypeEnnemi::TrouNoir) return &e;
+    }
+    return nullptr;
+}
+
+void Jeu::avancer(double secondes, int dx, int dy, bool tirContinu) {
     if (ecran != Ecran::Jeu) return;
     if (phase == Phase::Victoire || phase == Phase::Defaite || vagueCourante >= vagues.size()) return;
 
     // --- Joueur ---
+    joueur.mettreAJour(secondes);
     joueur.deplacer(secondes, dx, dy, largeurEcran, limiteHaut, limiteBas);
+    if (tirContinu) tirer();
 
     // --- Contact joueur / ennemis ---
     bool enContact = false;
@@ -45,27 +79,33 @@ void Jeu::avancer(double secondes, int dx, int dy) {
             break;
         }
     }
-    joueur.mettreAJourContact(enContact);
+    if (joueur.mettreAJourContact(enContact)) {
+        audio.degatJoueur = true;
+    }
     if (joueur.estMort()) {
         missiles.clear();
+        missilesEnnemis.clear();
         phase = Phase::Defaite;
         return;
     }
 
-    // --- Apparition des ennemis de la vague en cours ---
+    // --- Apparitions de la vague en cours ---
     const std::vector<Apparition>& apparitions = vagues[vagueCourante].apparitions;
     tempsVague += secondes;
     while (prochaine < apparitions.size() && apparitions[prochaine].delai <= tempsVague) {
         const Apparition& a = apparitions[prochaine++];
-        ennemis.emplace_back(a.position, a.parametre, a.pv, a.type, a.sprite);
+        ennemis.emplace_back(a.position, a.pv, a.type, a.sprite);
     }
 
-    // --- Descente des ennemis ---
+    // --- Déplacement et tirs des ennemis ---
     for (Enemy& e : ennemis) {
-        e.avancer(secondes);
+        e.avancer(secondes, largeurEcran);
+        if (e.mettreAJourTir(secondes, missilesEnnemis)) {
+            audio.tirEnnemi = true;
+        }
     }
 
-    // --- Missiles : déplacement, sortie d'écran, collisions ---
+    // --- Missiles du joueur : déplacement, sortie d'écran, collisions ---
     for (std::size_t i = 0; i < missiles.size(); ) {
         missiles[i].avancer(secondes);
         bool detruit = missiles[i].horsEcran(largeurEcran, hauteurEcran);
@@ -73,7 +113,8 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         for (Enemy& e : ennemis) {
             if (detruit) break;
             if (missiles[i].touche(e)) {
-                e.subirDegats();
+                e.subirDegats(1);
+                audio.impact = true;
                 detruit = true;
             }
         }
@@ -82,35 +123,49 @@ void Jeu::avancer(double secondes, int dx, int dy) {
         else ++i;
     }
 
-    // --- Score : 1 point par ennemi tué par le joueur (pas ceux sortis par le bas) ---
-    for (const Enemy& e : ennemis) {                                  // CHANGÉ
-        if (e.estMort()) ++score;                                     // CHANGÉ
-    }                                                                 // CHANGÉ
+    // --- Score : compté une seule fois par ennemi tué (même en cas de double impact) ---
+    for (const Enemy& e : ennemis) {
+        if (e.estMort()) {
+            score += e.config().points;
+            audio.destruction = true;
+        }
+    }
+
+    // --- Missiles ennemis : déplacement, sortie d'écran, collision joueur ---
+    for (std::size_t i = 0; i < missilesEnnemis.size(); ) {
+        missilesEnnemis[i].avancer(secondes);
+        bool detruit = missilesEnnemis[i].horsEcran(largeurEcran, hauteurEcran);
+
+        if (!detruit && missilesEnnemis[i].touche(joueur)) {
+            if (joueur.subirDegats(1)) audio.degatJoueur = true;
+            detruit = true;
+        }
+
+        if (detruit) missilesEnnemis.erase(missilesEnnemis.begin() + i);
+        else ++i;
+    }
+
+    if (joueur.estMort()) {
+        missiles.clear();
+        missilesEnnemis.clear();
+        phase = Phase::Defaite;
+        return;
+    }
 
     // --- Suppression des ennemis morts ou sortis par le bas ---
     ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), [](const Enemy& e) {
-        return e.estMort() || e.estSortiBas(hauteurEcran);
-        }), ennemis.end());
+                      return e.estMort() || e.estSortiBas(hauteurEcran);
+                  }), ennemis.end());
 
-    // --- Vague terminée ---
+    // --- Vague terminée (PV et score conservés pour la suivante) ---
     if (prochaine >= apparitions.size() && ennemis.empty()) {
+        missiles.clear();
+        missilesEnnemis.clear();
         ++vagueCourante;
         prochaine = 0;
-        tempsVague = 0;
+        tempsVague = 0.0;
         if (vagueCourante >= vagues.size()) {
-            missiles.clear();
             phase = Phase::Victoire;
         }
     }
-}
-
-void Jeu::recommencer() {
-    const bool etaitDefaite = (phase == Phase::Defaite);              // CHANGÉ
-    const int scoreConserve = etaitDefaite ? 0 : score;               // CHANGÉ
-    std::vector<Vague> sauvegarde = std::move(vagues);
-    const Ecran ecranActuel = ecran;
-    *this = Jeu{};
-    vagues = std::move(sauvegarde);
-    ecran = ecranActuel;
-    score = scoreConserve;                                            // CHANGÉ
 }
