@@ -76,7 +76,7 @@ namespace {
     }
 
     bool dessinerFin(SDL_Renderer* r, SDL_Texture* fond, SDL_Texture* bandeau,
-        const char* ligne1, const char* ligne2, const char* ligne3, int score) {   // CHANGÉ
+        const char* ligne1, const char* ligne2, const char* ligne3, int score) {
         if (!SDL_SetRenderDrawColor(r, 5, 5, 25, 255) || !SDL_RenderClear(r)) return false;
         if (fond) {
             const SDL_FRect plein{ 0, 0, laargeur, haauteur };
@@ -94,11 +94,11 @@ namespace {
         if (!SDL_RenderFillRect(r, &blocMessage)) return false;
         if (!SDL_RenderFillRect(r, &blocRelance)) return false;
 
-        const std::string texteScore = "Score : " + std::to_string(score);                      // CHANGÉ
+        const std::string texteScore = "Score : " + std::to_string(score);
         return SDL_SetRenderDrawColor(r, 255, 255, 255, 255)
             && texteCentre(r, 300, ligne1)
             && texteCentre(r, 330, ligne2)
-            && texteCentre(r, 350, texteScore)                                               // CHANGÉ
+            && texteCentre(r, 350, texteScore)
             && texteCentre(r, 600, "Voulez-vous recommencer ?")
             && texteCentre(r, 630, ligne3)
             && SDL_RenderPresent(r);
@@ -109,19 +109,19 @@ namespace {
 bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
     const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
     const std::array<Calque, 2>& plans, double camera,
-    const Interface& ui, const Resultat& res) {
+    const Interface& ui, const Resultat& res, bool musiqueCoupee) {
     if (jeu.ecran == Ecran::Menu) return dessinerMenu(r, ui);
 
     if (jeu.ecran == Ecran::Jeu && jeu.phase == Phase::Defaite)
         return dessinerFin(r, res.LOSE, res.iconeFF,
             "C'est dommage, vous avez rate la mission,",
             "votre vaisseau a explose.",
-            "Appuyez sur Espace pour recommencer", jeu.score);               // CHANGÉ
+            "Appuyez sur Espace pour recommencer", jeu.score);
     if (jeu.ecran == Ecran::Jeu && jeu.phase == Phase::Victoire)
         return dessinerFin(r, res.VICTORY, res.iconeGG,
             "Bien joue, vous avez reussi",
             "la mission !",
-            "Appuyez sur Espace pour continuer", jeu.score);                 // CHANGÉ
+            "Appuyez sur Espace pour continuer", jeu.score);
 
     const bool victoire = jeu.phase == Phase::Victoire;
     if (!SDL_SetRenderDrawColor(r, 18, victoire ? 80 : 30, 48, 255) || !SDL_RenderClear(r))
@@ -129,6 +129,16 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
 
     for (const Calque& plan : plans)
         if (!dessinerCalque(r, plan, camera)) return false;
+
+    // Icône musique : fixe, pas de parallaxe.
+    // musique-reiko.png = sprite sheet : case gauche = son actif, case droite = musique coupée
+    if (ui.iconeMusique) {
+        float w = 0, h = 0;
+        SDL_GetTextureSize(ui.iconeMusique, &w, &h);
+        const float moitie = w / 2.0f;
+        const SDL_FRect source{ musiqueCoupee ? moitie : 0.0f, 0.0f, moitie, h };
+        if (!SDL_RenderTexture(r, ui.iconeMusique, &source, &boutonMusique)) return false;
+    }
 
     // Joueur
     if (imageJoueur) {
@@ -190,7 +200,7 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
     const std::string info = "Vague : "
         + std::to_string(std::min(jeu.vagueCourante + 1, jeu.vagues.size()))
         + "/" + std::to_string(jeu.vagues.size())
-        + "   Score : " + std::to_string(jeu.score);                   // CHANGÉ
+        + "   Score : " + std::to_string(jeu.score);
     const char* aide = victoire ? "Victoire ! Espace : nouvelle partie"
         : "ZQSD : bouger  Espace : tirer  Echap : pause";
     if (!SDL_SetRenderDrawColor(r, 31, 44, 64, 255) || !SDL_RenderLine(r, 0, 740, 449, 740)
@@ -199,22 +209,22 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu, SDL_Texture* imageMissile, SDL_Te
         || !SDL_RenderDebugText(r, 12, 770, aide))
         return false;
 
-    // Barre de PV                                                                          
-    {                                                                                       
-        constexpr int pvMax = 10;                                                           
-        const int pvActuels = std::clamp(static_cast<int>(jeu.joueur.pv), 0, pvMax);        
-        const float ratio = static_cast<float>(pvActuels) / static_cast<float>(pvMax);      
-        const SDL_FRect fond{ 250, 748, 190, 14 };                                          
-        const SDL_FRect vie{ 250, 748, 190 * ratio, 14 };                                   
-        const std::string textePV = "PV " + std::to_string(pvActuels)                       
-            + "/" + std::to_string(pvMax);                          
-        if (!SDL_SetRenderDrawColor(r, 60, 60, 60, 255) || !SDL_RenderFillRect(r, &fond)    
-            || !SDL_SetRenderDrawColor(r, 220, 50, 50, 255) || !SDL_RenderFillRect(r, &vie) 
-            || !SDL_SetRenderDrawColor(r, 240, 240, 240, 255)                               
-            || !SDL_RenderRect(r, &fond)                                                    
-            || !SDL_RenderDebugText(r, 250, 768, textePV.c_str()))                          
-            return false;                                                                   
-    }                                                                                       
+    // Barre de PV
+    {
+        constexpr int pvMax = 10;
+        const int pvActuels = std::clamp(static_cast<int>(jeu.joueur.pv), 0, pvMax);
+        const float ratio = static_cast<float>(pvActuels) / static_cast<float>(pvMax);
+        const SDL_FRect fond{ 250, 748, 190, 14 };
+        const SDL_FRect vie{ 250, 748, 190 * ratio, 14 };
+        const std::string textePV = "PV " + std::to_string(pvActuels)
+            + "/" + std::to_string(pvMax);
+        if (!SDL_SetRenderDrawColor(r, 60, 60, 60, 255) || !SDL_RenderFillRect(r, &fond)
+            || !SDL_SetRenderDrawColor(r, 220, 50, 50, 255) || !SDL_RenderFillRect(r, &vie)
+            || !SDL_SetRenderDrawColor(r, 240, 240, 240, 255)
+            || !SDL_RenderRect(r, &fond)
+            || !SDL_RenderDebugText(r, 250, 768, textePV.c_str()))
+            return false;
+    }
 
     if (jeu.ecran == Ecran::Jeu && !bouton(r, ui.iconePause, boutonPause, "II")) return false;
 
