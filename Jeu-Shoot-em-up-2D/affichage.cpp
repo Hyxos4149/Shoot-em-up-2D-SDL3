@@ -257,7 +257,7 @@ bool dessinerDebug(SDL_Renderer* r, const Jeu& jeu, double msRendu) {
 bool dessiner(SDL_Renderer* r, const Jeu& jeu,
               SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
               const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
-              SDL_Texture* imageMissileEnnemi,
+              SDL_Texture* imageMissileEnnemi, SDL_Texture* imageMissileBoss,
               const std::array<Calque, 2>& plans, double camera,
               const Interface& ui, const Resultat& res,
               double msRendu, bool musiqueCoupee) {
@@ -351,22 +351,35 @@ bool dessiner(SDL_Renderer* r, const Jeu& jeu,
             return false;
     }
 
-    // Missiles ennemis : planche 80x50 (4 cases de 20x50)
-    // Cases 0, 1, 2 retournées verticalement ; case 3 (rare) laissée à l'endroit
+    // Missiles ennemis et missiles du boss
     for (const Missile& m : jeu.missilesEnnemis) {
-        if (imageMissileEnnemi) {
+        if (m.estBoss) {
+            if (imageMissileBoss) {
+                float w = 0.0f, h = 0.0f;
+                if (!SDL_GetTextureSize(imageMissileBoss, &w, &h)) return false;
+                const SDL_FRect destination = rectangleProportionnel(m.corps.centre, m.corps.rayon, w, h);
+                if (!SDL_RenderTexture(r, imageMissileBoss, nullptr, &destination)) return false;
+            }
+            else {
+                // Secours visuel : orbe violet (Trou Noir) puis bleu-blanc (Trou Blanc)
+                const bool phase2 = (m.sprite != 0);
+                if (!SDL_SetRenderDrawColor(r, phase2 ? 110 : 170, phase2 ? 200 : 45, 255, 255)
+                    || !disque(r, m.corps.centre, static_cast<int>(m.corps.rayon))
+                    || !SDL_SetRenderDrawColor(r, 255, 255, 255, 255)
+                    || !disque(r, m.corps.centre, std::max(3, static_cast<int>(m.corps.rayon * 0.5))))
+                    return false;
+            }
+        }
+        else if (imageMissileEnnemi) {
             const int idx = std::clamp(m.sprite, 0, 3);
             const SDL_FRect source{ 20.0f * static_cast<float>(idx), 0.0f, 20.0f, 50.0f };
-
-            const float echelle = m.estBoss ? 1.2f : 0.8f;
-            const float w = 20.0f * echelle;
-            const float h = 50.0f * echelle;
+            const float w = 20.0f * 0.8f;
+            const float h = 50.0f * 0.8f;
             const SDL_FRect destination{
                 static_cast<float>(m.corps.centre.x) - w / 2.0f,
                 static_cast<float>(m.corps.centre.y) - h / 2.0f,
                 w, h
             };
-
             const SDL_FlipMode sens = (idx == 3) ? SDL_FLIP_NONE : SDL_FLIP_VERTICAL;
             if (!SDL_RenderTextureRotated(r, imageMissileEnnemi, &source, &destination, 0.0, nullptr, sens))
                 return false;

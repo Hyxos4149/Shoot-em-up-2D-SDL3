@@ -45,6 +45,7 @@ class Enemy : public Entity {
 public:
     double xInitial = 0;
     double tempsVie = 0;
+    double phaseOscillation = 0.0;
     double cooldownTir = 1.4;
     double tempsCharge = 0; // > 0 juste avant un tir (indice visuel)
     double tempsFlash = 0;  // > 0 juste après un coup reçu

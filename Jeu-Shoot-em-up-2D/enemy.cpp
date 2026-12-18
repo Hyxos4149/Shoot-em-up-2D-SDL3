@@ -43,8 +43,9 @@ void Enemy::avancer(double secondes, double largeurEcran) {
             corps.centre.y = std::min(140.0, corps.centre.y + vitesseY * secondes);
         }
         const double vitesseX = secondePhase ? 1.5 : 0.9;
+        phaseOscillation += vitesseX * secondes;
         corps.centre.x = std::clamp(
-            xInitial + 110.0 * std::sin(tempsVie * vitesseX),
+            xInitial + 110.0 * std::sin(phaseOscillation),
             corps.rayon + 10.0, largeurEcran - corps.rayon - 10.0
             );
         break;
@@ -74,20 +75,18 @@ bool Enemy::mettreAJourTir(double secondes, std::vector<Missile>& missilesEnnemi
     const double yDepart = corps.centre.y + corps.rayon * 0.6;
 
     if (type == TypeEnnemi::TrouNoir) {
-        const double vitesse = secondePhase ? cfg.vitesseMissile * 1.25 : cfg.vitesseMissile;
-        const Point dirBas{ 0.0, vitesse };
+        const double vitesse = secondePhase ? cfg.vitesseMissile * 1.4 : cfg.vitesseMissile;
+        const double rayonBoss = secondePhase ? 20.0 : 14.0;
+        const int spritePhase = secondePhase ? 1 : 0; // 0 = Trou Noir, 1 = Trou Blanc
 
-        if (!secondePhase) {
-            missilesEnnemis.emplace_back(Point{ corps.centre.x - 28.0, yDepart }, dirBas, cfg.rayonMissile, choisirSpriteMissile(), true);
-            missilesEnnemis.emplace_back(Point{ corps.centre.x + 28.0, yDepart }, dirBas, cfg.rayonMissile, choisirSpriteMissile(), true);
-            cooldownTir = cfg.cadenceTir;
-        }
-        else {
-            missilesEnnemis.emplace_back(Point{ corps.centre.x - 46.0, yDepart }, dirBas, cfg.rayonMissile, choisirSpriteMissile(), true);
-            missilesEnnemis.emplace_back(Point{ corps.centre.x,        yDepart }, dirBas, cfg.rayonMissile, choisirSpriteMissile(), true);
-            missilesEnnemis.emplace_back(Point{ corps.centre.x + 46.0, yDepart }, dirBas, cfg.rayonMissile, choisirSpriteMissile(), true);
-            cooldownTir = cfg.cadenceTir * 0.72;
-        }
+        missilesEnnemis.emplace_back(
+            Point{ corps.centre.x, yDepart },
+            Point{ 0.0, vitesse },
+            rayonBoss,
+            spritePhase,
+            true
+            );
+        cooldownTir = secondePhase ? cfg.cadenceTir * 0.55 : cfg.cadenceTir;
         return true;
     }
 

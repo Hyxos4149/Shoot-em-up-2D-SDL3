@@ -42,7 +42,7 @@ inline constexpr SDL_FRect boutonMusique{ 10, 10, 40, 40 };
 bool dessiner(SDL_Renderer* rendu, const Jeu& jeu,
               SDL_Texture* imageMissile, SDL_Texture* imageJoueur,
               const std::array<SDL_Texture*, nombreTypes>& imagesEnnemis,
-              SDL_Texture* imageMissileEnnemi,
+              SDL_Texture* imageMissileEnnemi, SDL_Texture* imageMissileBoss,
               const std::array<Calque, 2>& plans,
               double camera, const Interface& ui, const Resultat& res,
               double msRendu, bool musiqueCoupee);

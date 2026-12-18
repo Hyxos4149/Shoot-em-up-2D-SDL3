@@ -169,6 +169,7 @@ int main(int, char**) {
 
     SDL_Texture* imageMissile       = chargerImage(rendu, "bullet.png");
     SDL_Texture* imageMissileEnnemi = chargerImage(rendu, "bullet_enemy.png");
+    SDL_Texture* imageMissileBoss = chargerImage(rendu, "bullet_boss.png");
     SDL_Texture* imageJoueur        = chargerImage(rendu, "chara.png");
 
     std::array<SDL_Texture*, nombreTypes> imagesEnnemis{};
@@ -315,7 +316,7 @@ int main(int, char**) {
 
         const Uint64 debutRendu = SDL_GetTicksNS();
         if (!dessiner(rendu, jeu, imageMissile, imageJoueur, imagesEnnemis,
-                      imageMissileEnnemi, plans, camera, ui, res,
+                      imageMissileEnnemi, imageMissileBoss, plans, camera, ui, res,
                       msRendu, musique.estEnPause())) {
             SDL_Log("Affichage : %s", SDL_GetError());
             sortie = 1;
@@ -329,6 +330,7 @@ int main(int, char**) {
     audio.detruire();
     SDL_DestroyTexture(imageMissile);
     SDL_DestroyTexture(imageMissileEnnemi);
+    SDL_DestroyTexture(imageMissileBoss);
     SDL_DestroyTexture(imageJoueur);
     for (SDL_Texture* planche : imagesEnnemis) SDL_DestroyTexture(planche);
     SDL_DestroyTexture(ui.fondMenu);
