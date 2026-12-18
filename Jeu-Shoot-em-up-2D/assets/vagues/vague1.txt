@@ -1,0 +1,6 @@
+# Format : enemyType <spawnDelay> <x> <y> <pv> <sprite>
+# vitesseY en px/s, spawnDelay en secondes, x/y en px
+
+planete 0.0 225 120 15 1
+etoile 1.0 340 200 9 0
+planete 2.0 110 120 1 0
